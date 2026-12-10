@@ -1,21 +1,63 @@
-# Versailles_UXUM
+# Château & Gardens of Versailles — `Versailles_UXUM`
 
-Projet collaboratif Unity 6 (URP) de modélisation et visite interactive du **Château et des Jardins de Versailles**, développé par **Alexandre**, **Arthur** et **Enzo** du **10 décembre au 5 janvier**.
+Navigable, interactive low-poly virtual environment of the **Château and Gardens of Versailles**, developed for the **EIT HCID — Programming of User Interfaces** course (UPM).
 
-## État actuel — Jalons v0.1 (Base de départ)
+| | |
+|---|---|
+| **Chosen space** | Château & Gardens of Versailles (Parterre d'Eau, Degrés & Bassin de Latone, Parterres du Nord & du Midi, Orangerie, Allée Royale / Bassin d'Apollon, and Galerie des Glaces) |
+| **Authors** | Alexandre Chauvin ([@Alexxoxx](https://github.com/Alexxoxx)), Arthur Magnette ([@Arty-CPU](https://github.com/Arty-CPU)), Enzo Scandolera ([@KCDoctor](https://github.com/KCDoctor)) |
+| **Unity version** | Unity 6 (`6000.6.12f1`), Universal Render Pipeline (URP 3D), target **WebGL** |
+| **Repository** | https://github.com/Alexxoxx/Versailles_UXUM |
+| **Interactive WebGL build** | *(to be added in Week 4 upon GitHub Pages deployment)* |
+| **Schema (PDF)** | *(to be added in Week 4 — `Docs/Schema_Versailles.pdf`)* |
 
-- Scène [`Assets/Scenes/StarterGarden.unity`](Assets/Scenes/StarterGarden.unity) générable depuis le menu **Versailles UXUM > Build Starter Map (v0.1)** :
-  - Esplanade de départ `40 × 40 m` bordée de murets en pierre
-  - 1 fontaine centrale simple avec jet d'eau animé (`ParticleSystem`)
-  - 4 topiaires d'angle et 2 bancs en pierre
-  - Contrôleur première personne (`SimpleFirstPersonController.cs`, compatible Input System : ZQSD/WASD + souris + Shift, Échap pour libérer le curseur)
-- Pipeline : **Unity 6 (`6000.6.12f1`) — URP 3D**.
+---
 
-## Organisation Git du trio
+## Locomotion *(to update as S1 completes)*
 
-Voir le calendrier détaillé semaine par semaine dans [`ROADMAP.md`](ROADMAP.md) :
+Continuous walking with an optional toggle between **first-person** and **third-person** views (`V`), plus Shift to walk faster. Continuous locomotion conveys the monumental proportions of Le Nôtre's perspectives across the gardens and inside the Hall of Mirrors while keeping motion smooth (no head-bob, ramp colliders on stairs) for desktop browser comfort.
 
-1. `main` reste toujours compilable et jouable.
-2. Chaque membre crée sa branche hebdomadaire depuis `main` (`feat/s1-alex-...`, `feat/s1-arthur-...`, `feat/s1-enzo-...`).
-3. Chaque fin de semaine, ouverture d'une **Pull Request** relue par au moins un coéquipier avant merge.
-4. Pour éviter les conflits sur les scènes YAML Unity, chaque zone majeure est isolée dans un **Prefab** ou un **script de construction modulaire** dédié.
+## Interaction verb: `ACTIVATE` *(to update as S2–S4 complete)*
+
+The visit is built around the single verb **`ACTIVATE`**: aim at each of the **12 fountaineers' valves** and press **E** or **left click** to open the water supply. Visual and audio feedback confirm activation (turning valve wheel, rising water jets, 3D fountain audio, HUD progress update), culminating in a celebratory **Grandes Eaux finale animation** once all 12 fountains are running.
+
+## Interface (HUD)
+
+- **Where am I?**
+  - **Top-left area panel**: current zone name, level/altitude, and short historical description.
+  - **Top-right minimap**: live top-down view centred on the visitor showing orientation and dry/active fountain markers.
+- **What can I do?**
+  - **Central reticle & object highlight**: changes state when aiming at an interactive valve.
+  - **Action prompt**: displays key (`[E]` / Click) and available action.
+  - **Objective tracker (bottom-left)**: progress counter (`x / 12`) listing the 12 fountains.
+
+## Controls
+
+| Action | Key |
+|---|---|
+| Move | W A S D / Z Q S D / Arrow keys |
+| Look | Mouse |
+| Walk faster | Hold Shift |
+| Toggle 1st / 3rd person view | V *(planned S1)* |
+| Activate valve | E or Left click *(planned S2)* |
+| Help | H *(planned S4)* |
+| Release mouse / Pause | Esc |
+
+## Project structure & Git workflow
+
+- `Assets/Prefabs/` — modular structural & interactive prefabs (`2 × 2 m` base grid, authored by the group)
+- `Assets/Scenes/` — `StarterGarden.unity` (v0.1 baseline) and main Versailles scene
+- `Assets/Scripts/` — `Runtime/` (locomotion, interaction, fountains, HUD, finale) and `Editor/` (builder helpers)
+- Weekly sprint plan & equal workload split across Alex, Arthur and Enzo: [`ROADMAP.md`](ROADMAP.md)
+
+## Reference plans & Credits / Licences
+
+- **Reference plans** (from course brief):
+  - Plan of the Parc de Versailles (Wikimedia Commons): https://commons.wikimedia.org/wiki/File:Parc_de_Versailles.jpg
+  - Official Château de Versailles visitor map (2026): https://www.chateauversailles-spectacles.fr/app/uploads/2026/04/PLAN-DE-VISITE-GEM-2026-FR.pdf
+- **Structural 3D prefabs & scripts**: authored by the group.
+- **Third-party assets**: *(list any third-party textures, sounds or models here with their exact licence as they are added).*
+
+## Use of Generative AI
+
+We used **Antigravity (Google DeepMind)** as an assistant to scaffold the initial v0.1 Unity project setup (`StarterMapBuilder.cs`, `SimpleFirstPersonController.cs`) and organize our weekly collaborative `ROADMAP.md` and `README.md`. All further iterations, architectural modelling, testing and integration are reviewed and adapted by the team.

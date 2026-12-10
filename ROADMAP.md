@@ -1,87 +1,86 @@
 # Roadmap & Calendrier collaboratif — Versailles_UXUM
 
+**Cours** : EIT HCID — *Programming of User Interfaces* (UPM)  
 **Équipe** : **Alex**, **Arthur**, **Enzo**  
-**Période** : **10 décembre → 5 janvier** (4 semaines, **5 h/semaine/personne**, soit **20 h chacun / 60 h au total** à charge égale)
-
-## Cahier des charges cible (v1.0 — 5 janvier)
-
-- **Jardins & Château** : Parterre d'Eau, Degrés & Bassin de Latone, Bassins des Lézards, Parterre du Nord (Pyramide + Couronnes), Parterre du Midi & Orangerie (Cent-Marches), Allée Royale (Tapis Vert) & Bassin d'Apollon, plus façade Ouest et salle intérieure (Galerie Basse → Galerie des Glaces).
-- **12 fontaines interactives** : vannes activables à la touche `E` ou au clic gauche (objectif principal : allumer les 12 fontaines).
-- **Caméra 1re / 3e personne** : bascule fluide (`V`), avatar low-poly visible en 3e personne et gestion des collisions caméra contre les murs/haies.
-- **Interface (HUD)** :
-  - **Haut gauche** : nom de la zone, altitude et description historique.
-  - **Haut droite** : minimap temps réel centrée sur le visiteur (avec état sec/actif des vannes).
-  - **Bas gauche** : suivi de l'objectif `Grandes Eaux (x / 12)`.
-- **Animation finale (12/12)** : déclenchée dès que la 12e fontaine est ouverte — crescendo synchronisé de tous les jets, feu d'artifice doré royal au-dessus du domaine, fanfare sonore et survol panoramique de caméra (passable à tout moment).
-
-## Règles anti-conflits Unity + Git
-
-- **Ne jamais éditer la même scène `.unity` en parallèle** : chacun crée ses **Prefabs** (`Assets/Prefabs/<Zone>/`) et ses scripts dans ses dossiers dédiés ; un seul intégrateur par semaine assemble la scène au moment du merge.
-- **Branches** : `feat/s<num>-<prenom>-<sujet>` créée depuis `main`.
-- **Revue** : chaque PR hebdomadaire est relue et testée par un coéquipier avant merge.
+**Période** : **10 décembre → 4 janvier à 22h00** *(fermeture Moodle : **mardi 5 janvier 2027 à 00h00**)*  
+**Budget** : **5 h/semaine/personne** sur 4 semaines (**20 h chacun / 60 h au total**, charge strictement égale)
 
 ---
 
-## Semaine 1 — 10 au 16 décembre : Base architecturale, rendu & caméras (`v0.2`)
+## Alignement avec les 7 phases & livrables Moodle UPM
+
+| Phase Moodle | Où elle est réalisée | Livrable attendu |
+|---|---|---|
+| **1. Choix de l'espace & schéma PDF** | Ébauche S1 → finalisation S4 | Plan à l'échelle (`1 Unity unit = 1 m`), zoning, routes, 12 points d'interaction, liste des prefabs + **2 liens en dernière page** |
+| **2. Kit de prefabs modulaires** | S1 → S3 (`Assets/Prefabs/`) | Sols, murs, coins, ouvertures, portes, fenêtres, escaliers/rampes, mobilier — grille **2 × 2 m**, créés par le groupe |
+| **3. Construction de la scène** | S1 → S3 (`Assets/Scenes/`) | Assemblage fidèle au schéma PDF, éclairage, matériaux, colliders |
+| **4. Locomotion** | S1 (`feat/s1-alex-camera-fp-tp`) | Marche continue + bascule **1re / 3e personne (`V`)**, justifiée en 2–3 lignes dans `README.md` |
+| **5. Interaction (1 verbe)** | S2 + S4 | Verbe unique **`ACTIVATE`** (12 vannes de fontaines + feedback visuel/sonore + **animation finale au 12/12**) |
+| **6. Interface (HUD)** | S1 + S3 + S4 | Répond à **« Where am I? »** (description haut gauche, minimap haut droite) et **« What can I do? »** (réticule, highlight, prompt, `x / 12`) |
+| **7. Publication WebGL & Git** | S4 (avant le 4 janv. 22h) | Build **WebGL** (GitHub Pages) + dépôt Git propre avec commits progressifs des 3 membres + **PDF unique sur Moodle** |
+
+## Règles anti-conflits Unity + Git
+
+- **Hygiène Moodle** : ne jamais committer `Library/`, `Temp/`, `Obj/`, `Logs/` ou `Build/`. Utiliser Git LFS uniquement si vous ajoutez de gros modèles/textures.
+- **Organisation stricte** : prefabs dans `Assets/Prefabs/`, scènes dans `Assets/Scenes/`, scripts dans `Assets/Scripts/`.
+- **Pas d'édition simultanée de la même scène `.unity`** : chacun travaille dans ses prefabs/scripts sur sa branche `feat/s<num>-<prenom>-<sujet>`, puis ouvre une Pull Request relue avant merge.
+
+---
+
+## Semaine 1 — 10 au 16 décembre : Phase 1 (plan), socle modulaire, caméras & HUD (`v0.2`)
 
 **Charge** : 5 h chacun (15 h total)
 
 | Membre | Branche Git | Livrables (~5 h) | Relecteur |
 |---|---|---|---|
-| **Alex** *(5 h)* | `feat/s1-alex-camera-fp-tp` | Implémenter la **bascule 1re / 3e personne** (`V`) avec transition lissée, **avatar low-poly** du visiteur (masqué en 1re personne) et raycast anti-traversée de mur pour la caméra 3e personne. | Arthur |
-| **Arthur** *(5 h)* | `feat/s1-arthur-terrasse-parterre-eau` | Créer le kit modulaire sol/margelles/balustrades (grille 2 m) et assembler la **Terrasse**, les **2 bassins du Parterre d'Eau** (fontaines 1–2) et les **Degrés de Latone**. | Enzo |
-| **Enzo** *(5 h)* | `feat/s1-enzo-hud-base-facade` | Mettre en place le **HUD** de base (**description de zone en haut à gauche**, **minimap en haut à droite**, compteur d'objectifs) et les travées modulaires de la **façade Ouest du Château**. | Alex |
+| **Alex** *(5 h)* | `feat/s1-alex-camera-fp-tp` | Implémenter la locomotion continue + **bascule 1re / 3e personne (`V`)** avec avatar low-poly simple et collision caméra anti-mur ; rédiger la justification (2–3 lignes) dans `README.md`. | Arthur |
+| **Arthur** *(5 h)* | `feat/s1-arthur-plan-kit-parterre-eau` | **Phase 1 & 2** : dresser l'ébauche du plan coté (`1 u = 1 m`, limites visitables) d'après le plan officiel de Versailles, créer `Assets/Prefabs/` (grille 2 m : sols, murets, balustrades, escaliers) et assembler **Terrasse + Parterre d'Eau** (fontaines 1–2) + **Degrés de Latone**. | Enzo |
+| **Enzo** *(5 h)* | `feat/s1-enzo-hud-base-facade` | Créer les prefabs modulaires de la **façade Ouest du Château** (fenêtres/portes) et le **HUD** de base (**description de zone en haut à gauche**, **minimap en haut à droite**, compteur `0 / 12`). | Alex |
 
 **Jalon (16 déc.)** : Merge des 3 PR → tag `v0.2-socle`.
 
 ---
 
-## Semaine 2 — 17 au 23 décembre : Grandes Eaux, Latone & shaders (`v0.3`)
+## Semaine 2 — 17 au 23 décembre : Grandes Eaux, Latone & rendu (`v0.3`)
 
 **Charge** : 5 h chacun (15 h total)
 
 | Membre | Branche Git | Livrables (~5 h) | Relecteur |
 |---|---|---|---|
-| **Alex** *(5 h)* | `feat/s2-alex-shaders-eau-eclairage` | Améliorer le rendu URP : matériaux PBR métalliques (or/bronze/fer), shader d'**eau réfléchissante Fresnel**, Volume global (ACES Tonemapping, Bloom doux, Vignette) et éclairage directionnel + brouillard atmosphérique. | Enzo |
-| **Arthur** *(5 h)* | `feat/s2-arthur-latone-lezards` | Construire le **Parterre de Latone**, le **Bassin de Latone** et les **2 Bassins des Lézards** (fontaines 3–5) avec leurs vannes interactives et jets (verticaux + arcs). | Alex |
-| **Enzo** *(5 h)* | `feat/s2-enzo-interaction-vannes-audio` | Finaliser le système d'interaction (`Interactable`, `FountainValve`, marqueurs dorés flottants, gestionnaire central `GrandesEauxManager` sur 12 fontaines) et l'audio 3D (eau, cliquetis de vanne, carillon). | Arthur |
+| **Alex** *(5 h)* | `feat/s2-alex-shaders-eau-eclairage` | Améliorer le rendu URP : matériaux PBR (pierre, marbre, or/bronze/fer), shader d'**eau réfléchissante Fresnel**, Volume global URP (ACES Tonemapping, Bloom léger, Vignette), éclairage directionnel & brouillard. | Enzo |
+| **Arthur** *(5 h)* | `feat/s2-arthur-latone-lezards` | Construire le **Parterre de Latone**, le **Bassin de Latone** et les **2 Bassins des Lézards** (fontaines 3–5) en prefabs réutilisables avec jets verticaux et en arc. | Alex |
+| **Enzo** *(5 h)* | `feat/s2-enzo-interaction-vannes-audio` | Implémenter le verbe **`ACTIVATE`** (`Interactable`, `FountainValve`, réticule réactif, highlight, prompt, `GrandesEauxManager` sur 12 fontaines) + audio 3D (eau, vanne, carillon). | Arthur |
 
 **Jalon (23 déc.)** : Merge des 3 PR → tag `v0.3-grandes-eaux`.
 
 ---
 
-## Semaine 3 — 24 au 30 décembre : Extension des 12 fontaines & Intérieur du Château (`v0.4`)
+## Semaine 3 — 24 au 30 décembre : 12 fontaines complètes & Intérieur du Château (`v0.4`)
 
 **Charge** : 5 h chacun (15 h total)
 
 | Membre | Branche Git | Livrables (~5 h) | Relecteur |
 |---|---|---|---|
-| **Alex** *(5 h)* | `feat/s3-alex-galerie-des-glaces` | Ouvrir le portail central du château : **Galerie Basse**, **Escalier d'Honneur** et **Galerie des Glaces** (fenêtres vitrées sur le Parterre d'Eau, arcades à miroirs + `ReflectionProbe`, lustres lumineux, parquet Versailles). | Arthur |
-| **Arthur** *(5 h)* | `feat/s3-arthur-nord-midi-orangerie` | Construire le **Parterre du Nord** (**Pyramide** + **2 Couronnes**, fontaines 6–8), le **Parterre du Midi** (2 bassins, fontaines 9–10) et les **Cent-Marches** descendant vers le **Bassin de l'Orangerie** (fontaine 11). | Enzo |
-| **Enzo** *(5 h)* | `feat/s3-enzo-tapis-vert-apollon-zones` | Construire le **Tapis Vert (Allée Royale)** visitable, le **Bassin d'Apollon** interactif (fontaine 12) face au Grand Canal, et configurer toutes les **`AreaZone`** (descriptions haut gauche) + masquage du toit sur la minimap. | Alex |
+| **Alex** *(5 h)* | `feat/s3-alex-galerie-des-glaces` | Ouvrir le portail central du Château : **Galerie Basse**, **Escalier d'Honneur** et **Galerie des Glaces** (fenêtres vitrées sur le Parterre d'Eau, arcades miroirs + `ReflectionProbe`, lustres lumineux, parquet Versailles). | Arthur |
+| **Arthur** *(5 h)* | `feat/s3-arthur-nord-midi-orangerie` | Construire le **Parterre du Nord** (**Pyramide** + **2 Couronnes**, fontaines 6–8), le **Parterre du Midi** (fontaines 9–10) et les **Cent-Marches** descendant vers le **Bassin de l'Orangerie** (fontaine 11). | Enzo |
+| **Enzo** *(5 h)* | `feat/s3-enzo-tapis-vert-apollon-zones` | Construire le **Tapis Vert (Allée Royale)** visitable et le **Bassin d'Apollon** interactif (fontaine 12) face au Grand Canal ; configurer toutes les **`AreaZone`** (haut gauche) et masquer le toit du château sur la minimap (haut droite). | Alex |
 
 **Jalon (30 déc.)** : Merge des 3 PR → tag `v0.4-12-fontaines`.
 
 ---
 
-## Semaine 4 — 31 décembre au 5 janvier : Animation finale, tests, WebGL & rendu (`v1.0`)
+## Semaine 4 — 31 décembre au 4 janvier (22h00) : Animation finale, WebGL & PDF Moodle (`v1.0`)
 
-**Charge** : 5 h chacun (15 h total)
+**Charge** : 5 h chacun (15 h total) — **Dépôt Moodle impératif avant le 5 janvier à 00h00**
 
 | Membre | Branche Git | Livrables (~5 h) | Relecteur |
 |---|---|---|---|
-| **Alex** *(5 h)* | `feat/s4-alex-animation-finale` | Implémenter l'**animation de fin (12/12)** : crescendo synchronisé des 12 fontaines, feux d'artifice dorés royaux au-dessus du domaine, fanfare finale et séquence de survol panoramique (avec touche pour reprendre la main). | Enzo |
-| **Arthur** *(5 h)* | `feat/s4-arthur-tests-webgl-deploy` | Écrire les tests PlayMode (12 fontaines, bascule 1re/3e personne, traversée château & escaliers, déclenchement final), optimiser et déployer le build **WebGL** (`nameFilesAsHashes = true`) sur GitHub Pages. | Alex |
-| **Enzo** *(5 h)* | `feat/s4-enzo-polish-hud-docs` | Polissage final du HUD (écran titre/pause, panneau d'aide avec touche `V`, liste compacte des 12 fontaines), captures finales, génération du plan `Schema_Versailles.pdf` et préparation de la soutenance. | Arthur |
+| **Alex** *(5 h)* | `feat/s4-alex-animation-finale` | Implémenter l'**animation finale au 12/12** : crescendo synchronisé des 12 fontaines, feux d'artifice dorés royaux, fanfare et survol panoramique de caméra (passable à tout moment). | Enzo |
+| **Arthur** *(5 h)* | `feat/s4-arthur-tests-webgl-deploy` | Écrire les tests PlayMode (12 fontaines, 1re/3e personne, château/escaliers, animation finale), builder en **WebGL** (`nameFilesAsHashes = true`), publier sur **GitHub Pages** et vérifier dans Chrome/Safari. | Alex |
+| **Enzo** *(5 h)* | `feat/s4-enzo-pdf-readme-polish` | Finaliser le HUD (aide `H`, contrôles), compléter toutes les rubriques obligatoires du `README.md` (crédits, licences, déclaration IA) et générer le **PDF unique Moodle** (`Schema_Versailles.pdf`) avec plan coté, liste des prefabs et **les 2 liens (WebGL + GitHub) en dernière page**. | Arthur |
 
-**Livraison finale (5 janvier)** : Merge final → tag `v1.0-rendu` + lien WebGL vérifié.
-
----
-
-## Synthèse de la répartition (égalité stricte)
-
-| Membre | Total heures | Domaines principaux |
-|---|---|---|
-| **Alex** | **20 h** (4 × 5 h) | Caméra 1re/3e personne & avatar · Shaders/eau/éclairage · Intérieur Galerie des Glaces · Animation finale 12/12 |
-| **Arthur** | **20 h** (4 × 5 h) | Kit modulaire · Parterre d'Eau · Latone & Lézards · Parterres Nord, Midi & Orangerie · Tests PlayMode & déploiement WebGL |
-| **Enzo** | **20 h** (4 × 5 h) | Façade du Château · HUD (haut gauche / haut droite) · Système d'interaction & audio · Tapis Vert, Apollon & `AreaZone` · Polish final & documentation |
+**Checklist finale avant dépôt Moodle (4 janv. 22h00)** :
+- [ ] Commits progressifs visibles de **Alex**, **Arthur** et **Enzo** sur `main`
+- [ ] Aucun dossier `Library/`, `Temp/`, `Obj/`, `Logs/`, `Build/` dans `main`
+- [ ] Lien WebGL testé en navigation privée (chargement complet, 12 fontaines + vue 1re/3e personne + animation finale)
+- [ ] PDF unique déposé sur Moodle avec schéma à l'échelle, zoning, routes, prefabs et **les 2 liens actifs en dernière page**
