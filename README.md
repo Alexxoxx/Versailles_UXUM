@@ -13,9 +13,11 @@ Navigable, interactive low-poly virtual environment of the **Château and Garden
 
 ---
 
-## Locomotion *(to update as S1 completes)*
+## Locomotion
 
-Continuous walking with an optional toggle between **first-person** and **third-person** views (`V`), plus Shift to walk faster. Continuous locomotion conveys the monumental proportions of Le Nôtre's perspectives across the gardens and inside the Hall of Mirrors while keeping motion smooth (no head-bob, ramp colliders on stairs) for desktop browser comfort.
+**Technique: continuous walking (WASD / ZQSD + mouse look, Shift to walk faster) with a first-person / third-person toggle (`V`).**
+Continuous walking lets visitors feel the real scale of Le Nôtre's perspectives (1 Unity unit = 1 m) and keeps the visit readable in a desktop browser, without the spatial jumps of teleportation; stairs use invisible ramp colliders and there is no head-bob, for comfort.
+The third-person view (over-the-shoulder camera, smooth transition, collision against walls, hedges and balustrades) shows the visitor's low-poly avatar against the monuments, while the first-person view favours immersion and precise aiming at the fountain valves.
 
 ## Interaction verb: `ACTIVATE` *(to update as S2–S4 complete)*
 
@@ -38,7 +40,7 @@ The visit is built around the single verb **`ACTIVATE`**: aim at each of the **1
 | Move | W A S D / Z Q S D / Arrow keys |
 | Look | Mouse |
 | Walk faster | Hold Shift |
-| Toggle 1st / 3rd person view | V *(planned S1)* |
+| Toggle 1st / 3rd person view | V |
 | Activate valve | E or Left click *(planned S2)* |
 | Help | H *(planned S4)* |
 | Release mouse / Pause | Esc |
@@ -61,3 +63,4 @@ The visit is built around the single verb **`ACTIVATE`**: aim at each of the **1
 ## Use of Generative AI
 
 We used **Antigravity (Google DeepMind)** as an assistant to scaffold the initial v0.1 Unity project setup (`StarterMapBuilder.cs`, `SimpleFirstPersonController.cs`) and organize our weekly collaborative `ROADMAP.md` and `README.md`. All further iterations, architectural modelling, testing and integration are reviewed and adapted by the team.
+The Week 1 kit (camera rig & avatar, modular garden kit, HUD & West façade builders, publishing scripts) was drafted with **Claude (Anthropic) via Claude Code**, inspired by our earlier `VersaillesGardens` prototype, then tested, reviewed and merged by the team.
