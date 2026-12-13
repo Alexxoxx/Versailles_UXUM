@@ -42,8 +42,10 @@ namespace VersaillesUXUM
         public LayerMask collisionMask = ~0;
 
         [Header("Transition")]
-        [Tooltip("Durée de la bascule 1re <-> 3e personne (s).")]
-        public float transitionTime = 0.35f;
+        [Tooltip("Temps d'amortissement de la bascule 1re <-> 3e personne (s, plus grand = plus doux).")]
+        public float transitionSmoothTime = 0.18f;
+        [Tooltip("Distance minimale œil-caméra en dessous de laquelle l'avatar est masqué pour éviter de traverser la tête (m).")]
+        public float avatarHideDistance = 0.65f;
         [Tooltip("Vitesse de retour de la caméra après une collision (m/s).")]
         public float recoverSpeed = 6f;
 
@@ -51,7 +53,7 @@ namespace VersaillesUXUM
         /// <summary>0 = 1re personne, 1 = 3e personne (valeur lissée).</summary>
         public float Blend => blend;
 
-        float blend, blendTarget, currentDistance;
+        float blend, blendTarget, blendVelocity, collisionLimit;
         readonly RaycastHit[] hits = new RaycastHit[16];
 
         void Awake()
@@ -60,8 +62,9 @@ namespace VersaillesUXUM
             if (!avatar) avatar = GetComponentInChildren<VisitorAvatar>(true);
             Mode = startMode;
             blend = blendTarget = Mode == ViewMode.ThirdPerson ? 1f : 0f;
-            currentDistance = thirdPersonDistance;
-            ApplyAvatarVisibility();
+            blendVelocity = 0f;
+            collisionLimit = thirdPersonDistance + 2f;
+            if (avatar) avatar.SetFirstPersonHidden(Mode == ViewMode.FirstPerson);
         }
 
         void Update()
@@ -76,51 +79,60 @@ namespace VersaillesUXUM
         {
             Mode = mode;
             blendTarget = mode == ViewMode.ThirdPerson ? 1f : 0f;
-            // En passant en 3e personne l'avatar doit être visible dès le début du recul.
-            if (mode == ViewMode.ThirdPerson) ApplyAvatarVisibility(forceVisible: true);
         }
 
         void LateUpdate()
         {
             if (!cameraPivot || !viewCamera) return;
 
-            float speed = transitionTime > 0.001f ? Time.deltaTime / transitionTime : 1f;
-            blend = Mathf.MoveTowards(blend, blendTarget, speed);
-            float t = Mathf.SmoothStep(0f, 1f, blend);
+            // Amortissement critique (SmoothDamp) : trajectoire directe vers l'arrière-droite,
+            // accélération douce, atterrissage très fluide et inversion sans à-coup si on réappuie sur V.
+            blend = transitionSmoothTime > 0.001f
+                ? Mathf.SmoothDamp(blend, blendTarget, ref blendVelocity, transitionSmoothTime, Mathf.Infinity, Time.deltaTime)
+                : blendTarget;
+            if (Mathf.Abs(blend - blendTarget) < 0.0005f && Mathf.Abs(blendVelocity) < 0.001f)
+            {
+                blend = blendTarget;
+                blendVelocity = 0f;
+            }
 
             Vector3 eye = cameraPivot.position;
             Quaternion look = cameraPivot.rotation;
+            Vector3 fullOffset = new Vector3(shoulderOffset, heightOffset, -thirdPersonDistance);
+            Vector3 desiredPos = eye + look * (fullOffset * blend);
 
-            // Point d'ancrage au-dessus de l'épaule, puis recul le long de l'axe de visée.
-            Vector3 shoulder = eye + look * new Vector3(shoulderOffset, heightOffset, 0f) * t;
-            float wanted = thirdPersonDistance * t;
-            float allowed = ClampDistance(eye, shoulder, -(look * Vector3.forward), wanted);
+            // Anti-traversée le long du rayon direct œil -> position désirée
+            Vector3 toDesired = desiredPos - eye;
+            float desiredLen = toDesired.magnitude;
+            float allowedLen = desiredLen > 0.001f
+                ? ClampRay(eye, toDesired / desiredLen, desiredLen)
+                : 0f;
 
-            // Rapprochement immédiat (collision), éloignement progressif (pas de "pop" brutal).
-            currentDistance = allowed < currentDistance
-                ? allowed
-                : Mathf.MoveTowards(currentDistance, allowed, recoverSpeed * Time.deltaTime);
+            // La limite de collision se réduit immédiatement contre un mur et récupère en douceur sans brider la transition
+            float maxFree = Mathf.Max(thirdPersonDistance + 2f, desiredLen);
+            float targetLimit = allowedLen < desiredLen - 0.001f ? allowedLen : maxFree;
+            collisionLimit = targetLimit < collisionLimit
+                ? targetLimit
+                : Mathf.MoveTowards(collisionLimit, targetLimit, recoverSpeed * Time.deltaTime);
 
-            Vector3 back = look * Vector3.back;
-            viewCamera.transform.SetPositionAndRotation(shoulder + back * currentDistance, look);
+            float finalLen = Mathf.Min(desiredLen, collisionLimit);
+            Vector3 camPos = desiredLen > 0.001f ? eye + (toDesired / desiredLen) * finalLen : eye;
+            viewCamera.transform.SetPositionAndRotation(camPos, look);
 
-            if (Mode == ViewMode.FirstPerson && blend <= 0.02f) ApplyAvatarVisibility();
+            // Masque l'avatar dès que la caméra entre dans la zone de sécurité autour de la tête
+            // (évite de voir l'intérieur des yeux / du bouc en 3->1, en 1->3 ou collé contre un mur).
+            if (avatar)
+            {
+                bool hideAvatar = finalLen < avatarHideDistance || (Mode == ViewMode.FirstPerson && blend <= 0.01f);
+                avatar.SetFirstPersonHidden(hideAvatar);
+            }
         }
 
-        /// <summary>
-        /// Distance maximale possible entre l'épaule et la caméra sans traverser de collider.
-        /// Vérifie aussi le segment œil -> épaule pour ne pas passer l'épaule à travers un mur proche.
-        /// </summary>
-        float ClampDistance(Vector3 eye, Vector3 shoulder, Vector3 dirBack, float wanted)
+        /// <summary>Distance maximale libre entre l'œil et la caméra sans traverser d'obstacle.</summary>
+        float ClampRay(Vector3 origin, Vector3 dir, float wanted)
         {
             if (wanted <= 0.001f) return 0f;
-
-            Vector3 toShoulder = shoulder - eye;
-            if (toShoulder.sqrMagnitude > 0.0001f &&
-                NearestHit(eye, toShoulder.normalized, toShoulder.magnitude, out _))
-                return 0f;
-
-            return NearestHit(shoulder, dirBack, wanted + collisionMargin, out float d)
+            return NearestHit(origin, dir, wanted + collisionMargin, out float d)
                 ? Mathf.Max(0f, d - collisionMargin)
                 : wanted;
         }
@@ -138,12 +150,6 @@ namespace VersaillesUXUM
                 if (hits[i].distance < distance) { distance = hits[i].distance; found = true; }
             }
             return found;
-        }
-
-        void ApplyAvatarVisibility(bool forceVisible = false)
-        {
-            if (!avatar) return;
-            avatar.SetFirstPersonHidden(!forceVisible && Mode == ViewMode.FirstPerson);
         }
     }
 }
