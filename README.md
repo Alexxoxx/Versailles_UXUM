@@ -63,4 +63,3 @@ The visit is built around the single verb **`ACTIVATE`**: aim at each of the **1
 ## Use of Generative AI
 
 We used **Antigravity (Google DeepMind)** as an assistant to scaffold the initial v0.1 Unity project setup (`StarterMapBuilder.cs`, `SimpleFirstPersonController.cs`) and organize our weekly collaborative `ROADMAP.md` and `README.md`. All further iterations, architectural modelling, testing and integration are reviewed and adapted by the team.
-The Week 1 kit (camera rig & avatar, modular garden kit, HUD & West façade builders, publishing scripts) was drafted with **Claude (Anthropic) via Claude Code**, inspired by our earlier `VersaillesGardens` prototype, then tested, reviewed and merged by the team.
