@@ -4,7 +4,7 @@
     python Docs/Plan/make_plan.py
 
 Produit dans Docs/Plan/ :
-  - Plan_Versailles_S1_ensemble.svg : domaine visitable complet (zoning, routes, 12 fontaines, limites)
+  - Plan_Versailles_ensemble.svg    : domaine visitable complet (zoning, routes, 12 fontaines, limites), mis à jour chaque semaine
   - Plan_Versailles_S1_detail.svg   : zone construite en S1 (Terrasse, Parterre d'Eau, Degrés de Latone) avec cotes
 
 Repère (identique aux scripts Unity, 1 unité Unity = 1 m) :
@@ -18,6 +18,7 @@ Sources : plan du Parc de Versailles (Wikimedia Commons, File:Parc_de_Versailles
 import os
 
 HERE = os.path.dirname(os.path.abspath(__file__))
+ETAT = "S2"  # dernière semaine intégrée dans le plan
 GOLD, INK, PAPER = "#b8892c", "#1d2330", "#fbf8f1"
 
 # (code, nom, (x0, z0, x1, z1), couleur, construit_en_S1)
@@ -26,11 +27,11 @@ ZONES = [
     ("Z1", "Terrasse du Château (y = 0)", (-50, 0, 50, 10), "#e6c34a", True),
     ("Z2", "Parterre d'Eau (y = 0)", (-50, 10, 50, 80), "#3c8dd6", True),
     ("Z3", "Degrés de Latone (0 → −6 m)", (-50, 80, 50, 110), "#d6553c", True),
-    ("Z4", "Bassin & Parterre de Latone (−6 m, S2)", (-60, 110, 60, 231), "#4caf50", False),
+    ("Z4", "Bassin & Parterre de Latone (−6 m)", (-50, 110, 50, 230), "#4caf50", True),
     ("Z5", "Parterre du Nord (0 m, S3)", (60, -20, 150, 90), "#00897b", False),
     ("Z6", "Parterre du Midi (0 m, S3)", (-140, -20, -60, 90), "#fb8c00", False),
     ("Z7", "Orangerie via Cent-Marches (−10 m, S3)", (-230, -10, -140, 100), "#8e24aa", False),
-    ("Z8", "Allée Royale / Tapis Vert (−10 m, S3)", (-40, 231, 40, 390), "#2e7d32", False),
+    ("Z8", "Allée Royale / Tapis Vert (−10 m, S3)", (-40, 230, 40, 390), "#2e7d32", False),
     ("Z9", "Bassin d'Apollon (−10 m, S3)", (-60, 390, 60, 510), "#1565c0", False),
 ]
 
@@ -38,9 +39,9 @@ ZONES = [
 FOUNTAINS = [
     (1, "Bassin Nord du Parterre d'Eau", (24, 42), True),
     (2, "Bassin Sud du Parterre d'Eau", (-24, 42), True),
-    (3, "Bassin de Latone", (0, 135), False),
-    (4, "Bassin des Lézards Nord", (30, 197), False),
-    (5, "Bassin des Lézards Sud", (-30, 197), False),
+    (3, "Bassin de Latone", (0, 138), True),
+    (4, "Bassin des Lézards Nord", (30, 197), True),
+    (5, "Bassin des Lézards Sud", (-30, 197), True),
     (6, "Bassin de la Couronne Est", (95, 20), False),
     (7, "Bassin de la Couronne Ouest", (95, 70), False),
     (8, "Fontaine de la Pyramide", (128, 45), False),
@@ -126,7 +127,7 @@ class Plan:
         # titre
         self.text(self.w / 2, 40, title, 22, INK, weight="bold", raw=True)
         self.text(self.w / 2, 64, subtitle, 13, "#555", raw=True)
-        self.text(self.w / 2, 84, "Ébauche S1 — 1 unité Unity = 1 m — sera finalisée dans le PDF Moodle (S4)", 12, GOLD, raw=True)
+        self.text(self.w / 2, 84, f"Ébauche {ETAT} — 1 unité Unity = 1 m — sera finalisée dans le PDF Moodle (S4)", 12, GOLD, raw=True)
         # orientation (ouest en haut, nord à droite)
         cx, cy = self.w - self.mr - 30, self.mt - 30
         self.add(f'<line x1="{cx}" y1="{cy + 18}" x2="{cx}" y2="{cy - 14}" stroke="{INK}" stroke-width="2" marker-end="url(#arrow)"/>')
@@ -206,7 +207,7 @@ def plan_ensemble():
     p.chrome("Versailles_UXUM — plan d'ensemble", "Zoning, routes et 12 points d'interaction (fontaines)", 100)
 
     y = p.h - p.mb + 80
-    legend(p, [("zone", "#3c8dd6", "Zone construite en S1 (coordonnées définitives)"),
+    legend(p, [("zone", "#3c8dd6", f"Zone construite (jusqu'à {ETAT}, coordonnées définitives)"),
                ("zone_prov", "#4caf50", "Zone des semaines suivantes (provisoire)"),
                ("fountain", "#ff8c1a", "Fontaine — position définitive"),
                ("fountain", "#ffffff", "Fontaine — position provisoire (*)"),
@@ -271,7 +272,10 @@ def plan_detail():
 
 
 if __name__ == "__main__":
-    for name, plan in (("Plan_Versailles_S1_ensemble.svg", plan_ensemble()),
+    ancien = os.path.join(HERE, "Plan_Versailles_S1_ensemble.svg")  # renommé en S2
+    if os.path.exists(ancien):
+        os.remove(ancien)
+    for name, plan in (("Plan_Versailles_ensemble.svg", plan_ensemble()),
                        ("Plan_Versailles_S1_detail.svg", plan_detail())):
         path = os.path.join(HERE, name)
         with open(path, "w", encoding="utf-8", newline="\n") as f:
