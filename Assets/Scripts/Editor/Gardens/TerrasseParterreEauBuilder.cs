@@ -199,6 +199,10 @@ namespace VersaillesUXUM.EditorTools
             slot.index = index;
             slot.displayName = name;
             slot.jets = jets;
+
+            // S2 : ancre de la vanne de fontainier, sur l'allée centrale (x = ±6,6), tournée vers le bassin.
+            float side = Mathf.Sign(center.x);
+            FountainFactory.ValveAnchor(root.transform, new Vector3(-side * 17.4f, 0f, 0f), Vector3.zero);
         }
 
         static ParticleSystem MakeJet(Transform parent, Vector3 pos, float speed, float radius)
