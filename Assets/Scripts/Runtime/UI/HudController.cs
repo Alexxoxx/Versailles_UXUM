@@ -8,7 +8,9 @@ namespace VersaillesUXUM
     ///   - Haut gauche  : nom de la zone (AreaZone), altitude, description historique.
     ///   - Haut droite  : minimap temps réel centrée sur le visiteur (RenderTexture de MinimapCamera) + flèche d'orientation.
     ///   - Bas gauche   : objectif « Grandes Eaux (x / 12) ».
-    ///   - Centre       : réticule.
+    ///   - Centre       : réticule (point ; anneau doré quand un objet ACTIVATE est visé) + prompt « [E] / Clic ».
+    ///
+    /// S2 : branché sur GrandesEauxManager (compteur x / 12, toasts, carillons) et PlayerInteractor (prompt, réticule).
     ///
     /// API stable pour les semaines suivantes :
     ///   HudController.Instance.SetObjective(running, total)   // S2 : appelé par GrandesEauxManager
@@ -39,10 +41,11 @@ namespace VersaillesUXUM
         static readonly Color WaterBlue = new Color(0.45f, 0.82f, 1f);
 
         Font font;
-        Sprite dot, arrow, square;
-        Text areaTitle, areaAltitude, areaDesc, objectiveText, toastText;
-        Image areaBar, objectiveFill;
-        CanvasGroup areaGroup, toastGroup;
+        Sprite dot, ring, arrow, square;
+        Text areaTitle, areaAltitude, areaDesc, objectiveText, toastText, promptText;
+        Image areaBar, objectiveFill, reticle;
+        CanvasGroup areaGroup, toastGroup, promptGroup;
+        AudioSource uiAudio;
         RectTransform mapArrow;
         RenderTexture minimapTexture;
 
@@ -57,6 +60,10 @@ namespace VersaillesUXUM
             Instance = this;
             font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
             dot = MakeSprite(64, (x, y) => Disc(x, y, 30f));
+            ring = MakeSprite(64, (x, y) => Disc(x, y, 30f) * Mathf.Clamp01(Mathf.Sqrt((x - 31.5f) * (x - 31.5f) + (y - 31.5f) * (y - 31.5f)) - 23.5f));
+            uiAudio = gameObject.AddComponent<AudioSource>();
+            uiAudio.playOnAwake = false;
+            uiAudio.spatialBlend = 0f;
             arrow = MakeSprite(64, Arrow);
             square = MakeSprite(4, (x, y) => 1f);
             BuildCanvas();
@@ -72,11 +79,15 @@ namespace VersaillesUXUM
             if (!minimapCamera) minimapCamera = GetComponentInChildren<MinimapCamera>(true);
             if (minimapCamera && !minimapCamera.target) minimapCamera.target = player;
             RefreshZones();
-            SetObjective(0, objectiveTotal);
+            GrandesEauxManager.Changed += OnFountainChanged;
+            GrandesEauxManager.Completed += OnCompleted;
+            SetObjective(GrandesEauxManager.Running, GrandesEauxManager.Target);
         }
 
         void OnDestroy()
         {
+            GrandesEauxManager.Changed -= OnFountainChanged;
+            GrandesEauxManager.Completed -= OnCompleted;
             if (Instance == this) Instance = null;
             if (minimapTexture) minimapTexture.Release();
         }
@@ -88,6 +99,7 @@ namespace VersaillesUXUM
             if (zoneRefreshTimer <= 0f) { RefreshZones(); zoneRefreshTimer = 2f; }
 
             UpdateArea();
+            UpdatePrompt();
             if (player && mapArrow) mapArrow.localEulerAngles = new Vector3(0, 0, -player.eulerAngles.y);
 
             toastTimer -= Time.deltaTime;
@@ -117,6 +129,46 @@ namespace VersaillesUXUM
         }
 
         public string CurrentAreaName => currentZone ? currentZone.areaName : defaultAreaName;
+
+        // ------------------------------------------------------------------ S2 : ACTIVATE (réticule, prompt, objectif)
+
+        void UpdatePrompt()
+        {
+            var it = PlayerInteractor.Instance;
+            var target = it ? it.Current : null;
+            bool show = target && it.InputActive;
+            promptGroup.alpha = Mathf.MoveTowards(promptGroup.alpha, show ? 1f : 0f, Time.deltaTime * 8f);
+            if (show)
+            {
+                string state = target is FountainValve v ? (v.IsOpen ? "  <color=#7fd4ff>(active)</color>" : "  <color=#ffb35c>(sèche)</color>") : "";
+                promptText.text = target.CanInteract
+                    ? $"<color=#dcb554><b>[E]</b> ou <b>Clic</b></color>   {target.ActionLabel}\n<size=20>{target.displayName}{state}</size>"
+                    : $"<i>Le volant tourne…</i>\n<size=20>{target.displayName}{state}</size>";
+            }
+            reticle.sprite = target ? ring : dot;
+            reticle.rectTransform.sizeDelta = Vector2.one * (target ? 34f : 8f);
+            reticle.color = target ? Gold : new Color(1f, 1f, 1f, 0.85f);
+        }
+
+        void OnFountainChanged(FountainSlot slot)
+        {
+            SetObjective(GrandesEauxManager.Running, GrandesEauxManager.Target);
+            if (!slot || GrandesEauxManager.IsCompleted) return;
+            int n = GrandesEauxManager.Running, total = GrandesEauxManager.Target;
+            if (slot.IsRunning)
+            {
+                Toast($"{slot.displayName} s'anime  ({n} / {total})", 3.5f);
+                uiAudio.PlayOneShot(Sons.Carillon, 0.7f);
+            }
+            else Toast($"{slot.displayName} est à nouveau sèche  ({n} / {total})", 3f);
+        }
+
+        void OnCompleted()
+        {
+            SetObjective(GrandesEauxManager.Running, GrandesEauxManager.Target);
+            Toast("<b>Les Grandes Eaux du Roi sont ouvertes !</b>\n<size=24>Les 12 fontaines jouent, comme pour les promenades de Louis XIV.</size>", 7f);
+            uiAudio.PlayOneShot(Sons.GrandCarillon, 0.85f);
+        }
 
         // ------------------------------------------------------------------ zone & altitude (haut gauche)
 
@@ -193,8 +245,13 @@ namespace VersaillesUXUM
             var track = Img(obj, "Jauge", square, new Color(1, 1, 1, 0.12f), new Vector2(0, 0), new Vector2(1, 0), new Vector2(0.5f, 0), new Vector2(0, 10), new Vector2(-40, 6));
             objectiveFill = Img(track.rectTransform, "Remplissage", square, Gold, Vector2.zero, new Vector2(0, 1), new Vector2(0, 0.5f), Vector2.zero, Vector2.zero);
 
-            // --- Centre : réticule
-            Img(root, "Reticule", dot, new Color(1, 1, 1, 0.85f), new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(8, 8));
+            // --- Centre : réticule + prompt ACTIVATE (bas centre)
+            reticle = Img(root, "Reticule", dot, new Color(1, 1, 1, 0.85f), new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(8, 8));
+            var prompt = Panel(root, "Prompt", new Vector2(0.5f, 0), new Vector2(0, 150), new Vector2(660, 86));
+            promptGroup = prompt.gameObject.AddComponent<CanvasGroup>();
+            promptGroup.alpha = 0;
+            promptText = Label(prompt, "Texte", "", 26, Paper, Vector2.zero, new Vector2(660, 86));
+            promptText.alignment = TextAnchor.MiddleCenter;
 
             // --- Messages courts
             var toast = new GameObject("Toast", typeof(RectTransform)).GetComponent<RectTransform>();
