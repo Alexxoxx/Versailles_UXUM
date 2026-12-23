@@ -7,6 +7,7 @@ namespace VersaillesUXUM
     /// Caméra orthographique vue de dessus qui suit le visiteur et rend la minimap (RenderTexture du HUD).
     /// Orientation fixe : +Z (ouest, vers le Grand Canal) en haut ; la flèche du HUD tourne avec le visiteur.
     /// URP : le brouillard est coupé uniquement pendant le rendu de cette caméra (begin/endCameraRendering).
+    /// S2 : les icônes MinimapIcon (état sec / actif des vannes) ne sont visibles que pendant ce rendu.
     /// </summary>
     [RequireComponent(typeof(Camera))]
     public class MinimapCamera : MonoBehaviour
@@ -56,12 +57,14 @@ namespace VersaillesUXUM
             if (c != cam) return;
             savedFog = RenderSettings.fog;
             RenderSettings.fog = false;
+            MinimapIcon.SetVisible(true);
         }
 
         void OnEnd(ScriptableRenderContext ctx, Camera c)
         {
             if (c != cam) return;
             RenderSettings.fog = savedFog;
+            MinimapIcon.SetVisible(false);
         }
     }
 }
