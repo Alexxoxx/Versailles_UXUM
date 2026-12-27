@@ -125,12 +125,9 @@ namespace VersaillesUXUM.EditorTools
         {
             string path = $"{MatDir}/{name}.mat";
             var mat = AssetDatabase.LoadAssetAtPath<Material>(path);
-            if (!mat)
-            {
-                mat = new Material(shader) { name = name };
-                AssetDatabase.CreateAsset(mat, path);
-            }
-            mat.shader = shader;
+            if (mat) return mat; // S2 : ne pas écraser les matériaux améliorés par le rendu (eau Fresnel, or PBR)
+            mat = new Material(shader) { name = name };
+            AssetDatabase.CreateAsset(mat, path);
             mat.SetColor("_BaseColor", color);
             mat.SetFloat("_Smoothness", smoothness);
             mat.SetFloat("_Metallic", metallic);
