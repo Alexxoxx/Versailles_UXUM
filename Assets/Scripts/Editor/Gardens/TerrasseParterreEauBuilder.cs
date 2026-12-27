@@ -25,6 +25,7 @@ namespace VersaillesUXUM.EditorTools
         public const string PrefabPath = ZoneDir + "/Terrasse_ParterreEau_Latone.prefab";
 
         const float HalfWidth = 50f;
+        public const float SideOpeningZ = 45f, SideOpeningHalf = 5f; // S3 : accès au Nord et au Midi
         const float EdgeZ = 80f;     // bord de la terrasse haute
         const float Lower = -6f;     // niveau de Latone
         const float LowerEndZ = 110f;
@@ -134,10 +135,12 @@ namespace VersaillesUXUM.EditorTools
                 Place(post, new Vector3(x, 0, EdgeZ - 0.3f), 0, parent);
 
             // Garde-corps latéraux de la terrasse haute (x = ±50) et murets du palier bas.
+            // S3 : ouverture z 40 .. 50 vers le Parterre du Nord (+x) et le Parterre du Midi (-x).
             foreach (float s in new[] { -1f, 1f })
             {
                 for (float z = 1f; z < EdgeZ; z += GardenKitBuilder.Grid)
-                    Place(bal, new Vector3(s * HalfWidth, 0, z), 90, parent);
+                    if (Mathf.Abs(z - SideOpeningZ) > SideOpeningHalf)
+                        Place(bal, new Vector3(s * HalfWidth, 0, z), 90, parent);
                 for (float z = EdgeZ + 1f; z < LowerEndZ; z += GardenKitBuilder.Grid)
                     Place(bal, new Vector3(s * HalfWidth, Lower, z), 90, parent);
                 for (float z = 0f; z <= EdgeZ; z += 10f)

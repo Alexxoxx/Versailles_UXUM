@@ -18,21 +18,21 @@ Sources : plan du Parc de Versailles (Wikimedia Commons, File:Parc_de_Versailles
 import os
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-ETAT = "S2"  # dernière semaine intégrée dans le plan
+ETAT = "S3"  # dernière semaine intégrée : toutes les positions sont définitives (base du PDF Moodle en S4)
 GOLD, INK, PAPER = "#b8892c", "#1d2330", "#fbf8f1"
 
 # (code, nom, (x0, z0, x1, z1), couleur, construit_en_S1)
 ZONES = [
-    ("Z0", "Château — Galerie Basse / Galerie des Glaces (S3)", (-38, -20, 38, 0), "#c62828", False),
+    ("Z0", "Château — Galerie Basse / Galerie des Glaces (+6,4 m)", (-38, -20, 38, 0), "#c62828", True),
     ("Z1", "Terrasse du Château (y = 0)", (-50, 0, 50, 10), "#e6c34a", True),
     ("Z2", "Parterre d'Eau (y = 0)", (-50, 10, 50, 80), "#3c8dd6", True),
     ("Z3", "Degrés de Latone (0 → −6 m)", (-50, 80, 50, 110), "#d6553c", True),
     ("Z4", "Bassin & Parterre de Latone (−6 m)", (-50, 110, 50, 230), "#4caf50", True),
-    ("Z5", "Parterre du Nord (0 m, S3)", (60, -20, 150, 90), "#00897b", False),
-    ("Z6", "Parterre du Midi (0 m, S3)", (-140, -20, -60, 90), "#fb8c00", False),
-    ("Z7", "Orangerie via Cent-Marches (−10 m, S3)", (-230, -10, -140, 100), "#8e24aa", False),
-    ("Z8", "Allée Royale / Tapis Vert (−10 m, S3)", (-40, 230, 40, 390), "#2e7d32", False),
-    ("Z9", "Bassin d'Apollon (−10 m, S3)", (-60, 390, 60, 510), "#1565c0", False),
+    ("Z5", "Parterre du Nord (0 m)", (50, -20, 150, 90), "#00897b", True),
+    ("Z6", "Parterre du Midi (0 m)", (-140, -20, -50, 90), "#fb8c00", True),
+    ("Z7", "Orangerie via Cent-Marches (−10 m)", (-230, -10, -140, 100), "#8e24aa", True),
+    ("Z8", "Allée Royale / Tapis Vert (−10 m)", (-40, 230, 40, 390), "#2e7d32", True),
+    ("Z9", "Bassin d'Apollon (−10 m)", (-60, 390, 60, 510), "#1565c0", True),
 ]
 
 # (numéro, nom, (x, z), position définitive ?)
@@ -42,20 +42,26 @@ FOUNTAINS = [
     (3, "Bassin de Latone", (0, 138), True),
     (4, "Bassin des Lézards Nord", (30, 197), True),
     (5, "Bassin des Lézards Sud", (-30, 197), True),
-    (6, "Bassin de la Couronne Est", (95, 20), False),
-    (7, "Bassin de la Couronne Ouest", (95, 70), False),
-    (8, "Fontaine de la Pyramide", (128, 45), False),
-    (9, "Parterre du Midi — bassin Est", (-95, 20), False),
-    (10, "Parterre du Midi — bassin Ouest", (-95, 70), False),
-    (11, "Bassin de l'Orangerie", (-185, 45), False),
-    (12, "Bassin d'Apollon", (0, 450), False),
+    (6, "Bassin de la Couronne Est", (95, 20), True),
+    (7, "Bassin de la Couronne Ouest", (95, 70), True),
+    (8, "Fontaine de la Pyramide", (128, 45), True),
+    (9, "Bassin du Midi Est", (-95, 20), True),
+    (10, "Bassin du Midi Ouest", (-95, 70), True),
+    (11, "Bassin de l'Orangerie", (-190, 45), True),
+    (12, "Bassin d'Apollon", (0, 450), True),
 ]
 
 # Routes principales (polylignes en m)
+def plan_final():
+    """Vrai quand toutes les zones sont construites et toutes les fontaines à leur position définitive."""
+    return all(z[4] for z in ZONES) and all(f[3] for f in FOUNTAINS)
+
+
 ROUTES = [
     ("Grand axe Est–Ouest", [(0, 2), (0, 510)]),
-    ("Traverse Nord–Sud (terrasse)", [(-140, 5), (150, 5)]),
-    ("Descente vers l'Orangerie", [(-140, 45), (-185, 45)]),
+    ("Traverse Nord–Sud (Terrasse → Nord / Midi)", [(-140, 45), (150, 45)]),
+    ("Cent-Marches → Orangerie", [(-140, 4), (-165, 4), (-190, 45), (-165, 76), (-140, 76)]),
+    ("Escaliers d'honneur (Château)", [(6, -17), (22, -17)]),
 ]
 
 # Éléments construits en S1 (rectangles x0, z0, x1, z1)
@@ -127,7 +133,9 @@ class Plan:
         # titre
         self.text(self.w / 2, 40, title, 22, INK, weight="bold", raw=True)
         self.text(self.w / 2, 64, subtitle, 13, "#555", raw=True)
-        self.text(self.w / 2, 84, f"Ébauche {ETAT} — 1 unité Unity = 1 m — sera finalisée dans le PDF Moodle (S4)", 12, GOLD, raw=True)
+        etat = (f"Plan final ({ETAT}) — 1 unité Unity = 1 m — cotes en mètres" if plan_final()
+                else f"Ébauche {ETAT} — 1 unité Unity = 1 m — sera finalisée dans le PDF Moodle (S4)")
+        self.text(self.w / 2, 84, etat, 12, GOLD, raw=True)
         # orientation (ouest en haut, nord à droite)
         cx, cy = self.w - self.mr - 30, self.mt - 30
         self.add(f'<line x1="{cx}" y1="{cy + 18}" x2="{cx}" y2="{cy - 14}" stroke="{INK}" stroke-width="2" marker-end="url(#arrow)"/>')
@@ -202,16 +210,19 @@ def plan_ensemble():
     draw_s1_built(p, detailed=False)
     draw_fountains(p, r=7)
     # limite visitable
-    p.rect(-240, -25, 165, 520, stroke="#9e9e9e", sw=1, dash="2 4")
-    p.text(-236, 512, "limite visitable (provisoire)", 10, "#777", anchor="start")
+    p.rect(-232, -22, 152, 512, stroke="#9e9e9e", sw=1, dash="2 4")
+    p.text(-228, 505, "limite visitable (bosquets, balustrades, Grand Canal)", 10, "#777", anchor="start")
     p.chrome("Versailles_UXUM — plan d'ensemble", "Zoning, routes et 12 points d'interaction (fontaines)", 100)
 
     y = p.h - p.mb + 80
-    legend(p, [("zone", "#3c8dd6", f"Zone construite (jusqu'à {ETAT}, coordonnées définitives)"),
-               ("zone_prov", "#4caf50", "Zone des semaines suivantes (provisoire)"),
-               ("fountain", "#ff8c1a", "Fontaine — position définitive"),
-               ("fountain", "#ffffff", "Fontaine — position provisoire (*)"),
-               ("route", "#6d4c41", "Route principale de visite")], p.ml, y)
+    items = [("zone", "#3c8dd6", f"Zone construite (jusqu'à {ETAT}, coordonnées définitives)"),
+             ("zone_prov", "#4caf50", "Zone des semaines suivantes (provisoire)"),
+             ("fountain", "#ff8c1a", "Fontaine — position définitive"),
+             ("fountain", "#ffffff", "Fontaine — position provisoire (*)"),
+             ("route", "#6d4c41", "Route principale de visite")]
+    if plan_final():  # S3 : plus rien de provisoire
+        items = [items[0], items[2], items[4]]
+    legend(p, items, p.ml, y)
     y2 = y + 5 * 20 + 16
     p.text(p.ml, y2, "Zones", 12, anchor="start", weight="bold", raw=True)
     for i, (code, name, *_rest) in enumerate(ZONES):
