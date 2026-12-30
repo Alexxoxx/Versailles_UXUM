@@ -6,6 +6,9 @@ EditorBuildSettings:
   serializedVersion: 2
   m_Scenes:
   - enabled: 1
+    path: Assets/Scenes/Versailles_Domaine.unity
+    guid: c2ec43fff244e4bb89f1948fb71b6a2f
+  - enabled: 1
     path: Assets/Scenes/StarterGarden.unity
     guid: c178c899c41344be68984ea5431c23e7
   m_configObjects:

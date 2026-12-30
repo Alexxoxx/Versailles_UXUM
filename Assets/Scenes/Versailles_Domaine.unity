@@ -1,0 +1,1721 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!29 &1
+OcclusionCullingSettings:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_OcclusionBakeSettings:
+    smallestOccluder: 5
+    smallestHole: 0.25
+    backfaceThreshold: 100
+  m_SceneGUID: 00000000000000000000000000000000
+  m_OcclusionCullingData: {fileID: 0}
+--- !u!104 &2
+RenderSettings:
+  m_ObjectHideFlags: 0
+  serializedVersion: 10
+  m_Fog: 0
+  m_FogColor: {r: 0.5, g: 0.5, b: 0.5, a: 1}
+  m_FogMode: 3
+  m_FogDensity: 0.01
+  m_LinearFogStart: 0
+  m_LinearFogEnd: 300
+  m_AmbientSkyColor: {r: 0.212, g: 0.227, b: 0.259, a: 1}
+  m_AmbientEquatorColor: {r: 0.114, g: 0.125, b: 0.133, a: 1}
+  m_AmbientGroundColor: {r: 0.047, g: 0.043, b: 0.035, a: 1}
+  m_AmbientIntensity: 1
+  m_AmbientMode: 0
+  m_SubtractiveShadowColor: {r: 0.42, g: 0.478, b: 0.627, a: 1}
+  m_SkyboxMaterial: {fileID: 10304, guid: 0000000000000000f000000000000000, type: 0}
+  m_HaloStrength: 0.5
+  m_FlareStrength: 1
+  m_FlareFadeSpeed: 3
+  m_HaloTexture: {fileID: 0}
+  m_SpotCookie: {fileID: 10001, guid: 0000000000000000e000000000000000, type: 0}
+  m_DefaultReflectionMode: 0
+  m_DefaultReflectionResolution: 128
+  m_ReflectionBounces: 1
+  m_ReflectionIntensity: 1
+  m_CustomReflection: {fileID: 0}
+  m_Sun: {fileID: 0}
+  m_UseRadianceAmbientProbe: 0
+--- !u!157 &3
+LightmapSettings:
+  m_ObjectHideFlags: 0
+  serializedVersion: 13
+  m_BakeOnSceneLoad: 0
+  m_GISettings:
+    serializedVersion: 2
+    m_BounceScale: 1
+    m_IndirectOutputScale: 1
+    m_AlbedoBoost: 1
+    m_EnvironmentLightingMode: 0
+    m_EnableBakedLightmaps: 1
+    m_EnableRealtimeLightmaps: 0
+  m_LightmapEditorSettings:
+    serializedVersion: 12
+    m_Resolution: 2
+    m_BakeResolution: 40
+    m_AtlasSize: 1024
+    m_AO: 0
+    m_AOMaxDistance: 1
+    m_CompAOExponent: 1
+    m_CompAOExponentDirect: 0
+    m_ExtractAmbientOcclusion: 0
+    m_Padding: 2
+    m_LightmapParameters: {fileID: 0}
+    m_LightmapsBakeMode: 1
+    m_TextureCompression: 1
+    m_ReflectionCompression: 2
+    m_MixedBakeMode: 2
+    m_BakeBackend: 2
+    m_PVRSampling: 1
+    m_PVRDirectSampleCount: 32
+    m_PVRSampleCount: 512
+    m_PVRBounces: 2
+    m_PVREnvironmentSampleCount: 256
+    m_PVREnvironmentReferencePointCount: 2048
+    m_PVRFilteringMode: 1
+    m_PVRDenoiserTypeDirect: 2
+    m_PVRDenoiserTypeIndirect: 2
+    m_PVRDenoiserTypeAO: 2
+    m_PVRFilterTypeDirect: 0
+    m_PVRFilterTypeIndirect: 0
+    m_PVRFilterTypeAO: 0
+    m_PVREnvironmentMIS: 1
+    m_PVRCulling: 1
+    m_PVRFilteringGaussRadiusDirect: 1
+    m_PVRFilteringGaussRadiusIndirect: 1
+    m_PVRFilteringGaussRadiusAO: 1
+    m_PVRFilteringAtrousPositionSigmaDirect: 0.5
+    m_PVRFilteringAtrousPositionSigmaIndirect: 2
+    m_PVRFilteringAtrousPositionSigmaAO: 1
+    m_ExportTrainingData: 0
+    m_TrainingDataDestination: TrainingData
+    m_LightProbeSampleCountMultiplier: 4
+  m_LightingDataAsset: {fileID: 20201, guid: 0000000000000000f000000000000000, type: 0}
+  m_LightingSettings: {fileID: 0}
+--- !u!196 &4
+NavMeshSettings:
+  serializedVersion: 2
+  m_ObjectHideFlags: 0
+  m_BuildSettings:
+    serializedVersion: 3
+    agentTypeID: 0
+    agentRadius: 0.5
+    agentHeight: 2
+    agentSlope: 45
+    agentClimb: 0.4
+    ledgeDropHeight: 0
+    maxJumpAcrossDistance: 0
+    minRegionArea: 2
+    manualCellSize: 0
+    cellSize: 0.16666667
+    manualTileSize: 0
+    tileSize: 256
+    buildHeightMesh: 0
+    maxJobWorkers: 0
+    preserveTilesOutsideBounds: 0
+    debug:
+      m_Flags: 0
+  m_NavMeshData: {fileID: 0}
+--- !u!1001 &38627761
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 21387040557019252, guid: 2ec33063a8a1ce04ab445da25b49d12d, type: 3}
+      propertyPath: m_Name
+      value: Terrasse_ParterreEau_Latone
+      objectReference: {fileID: 0}
+    - target: {fileID: 9043393732067700550, guid: 2ec33063a8a1ce04ab445da25b49d12d, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 9043393732067700550, guid: 2ec33063a8a1ce04ab445da25b49d12d, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 9043393732067700550, guid: 2ec33063a8a1ce04ab445da25b49d12d, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 9043393732067700550, guid: 2ec33063a8a1ce04ab445da25b49d12d, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 9043393732067700550, guid: 2ec33063a8a1ce04ab445da25b49d12d, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 9043393732067700550, guid: 2ec33063a8a1ce04ab445da25b49d12d, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 9043393732067700550, guid: 2ec33063a8a1ce04ab445da25b49d12d, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 9043393732067700550, guid: 2ec33063a8a1ce04ab445da25b49d12d, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 9043393732067700550, guid: 2ec33063a8a1ce04ab445da25b49d12d, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 9043393732067700550, guid: 2ec33063a8a1ce04ab445da25b49d12d, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 2ec33063a8a1ce04ab445da25b49d12d, type: 3}
+--- !u!114 &38627762 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 4172285888417444453, guid: 2ec33063a8a1ce04ab445da25b49d12d, type: 3}
+  m_PrefabInstance: {fileID: 38627761}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cb5573d71b439b84a80b6bf93226b393, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::VersaillesUXUM.FountainSlot
+--- !u!114 &38627763 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 2093270065828783242, guid: 2ec33063a8a1ce04ab445da25b49d12d, type: 3}
+  m_PrefabInstance: {fileID: 38627761}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cb5573d71b439b84a80b6bf93226b393, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::VersaillesUXUM.FountainSlot
+--- !u!1001 &98375246
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 7459578332157989327, guid: fe01db9d2e88ff243bae9acb54d22ea4, type: 3}
+      propertyPath: m_Name
+      value: Zones_Domaine
+      objectReference: {fileID: 0}
+    - target: {fileID: 8851951454060605285, guid: fe01db9d2e88ff243bae9acb54d22ea4, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8851951454060605285, guid: fe01db9d2e88ff243bae9acb54d22ea4, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8851951454060605285, guid: fe01db9d2e88ff243bae9acb54d22ea4, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8851951454060605285, guid: fe01db9d2e88ff243bae9acb54d22ea4, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8851951454060605285, guid: fe01db9d2e88ff243bae9acb54d22ea4, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8851951454060605285, guid: fe01db9d2e88ff243bae9acb54d22ea4, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8851951454060605285, guid: fe01db9d2e88ff243bae9acb54d22ea4, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8851951454060605285, guid: fe01db9d2e88ff243bae9acb54d22ea4, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8851951454060605285, guid: fe01db9d2e88ff243bae9acb54d22ea4, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8851951454060605285, guid: fe01db9d2e88ff243bae9acb54d22ea4, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: fe01db9d2e88ff243bae9acb54d22ea4, type: 3}
+--- !u!1001 &162190368
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 509840245}
+    m_Modifications:
+    - target: {fileID: 117337700053240459, guid: a0bcf9a0af067554c807b07d066cd4fb, type: 3}
+      propertyPath: fountain
+      value: 
+      objectReference: {fileID: 251436059}
+    - target: {fileID: 117337700053240459, guid: a0bcf9a0af067554c807b07d066cd4fb, type: 3}
+      propertyPath: displayName
+      value: "Vanne \u2014 Bassin de la Couronne Ouest"
+      objectReference: {fileID: 0}
+    - target: {fileID: 1348624571610605643, guid: a0bcf9a0af067554c807b07d066cd4fb, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 84.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 1348624571610605643, guid: a0bcf9a0af067554c807b07d066cd4fb, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1348624571610605643, guid: a0bcf9a0af067554c807b07d066cd4fb, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 70
+      objectReference: {fileID: 0}
+    - target: {fileID: 1348624571610605643, guid: a0bcf9a0af067554c807b07d066cd4fb, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.7071068
+      objectReference: {fileID: 0}
+    - target: {fileID: 1348624571610605643, guid: a0bcf9a0af067554c807b07d066cd4fb, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1348624571610605643, guid: a0bcf9a0af067554c807b07d066cd4fb, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0.7071068
+      objectReference: {fileID: 0}
+    - target: {fileID: 1348624571610605643, guid: a0bcf9a0af067554c807b07d066cd4fb, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1348624571610605643, guid: a0bcf9a0af067554c807b07d066cd4fb, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1348624571610605643, guid: a0bcf9a0af067554c807b07d066cd4fb, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1348624571610605643, guid: a0bcf9a0af067554c807b07d066cd4fb, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6391365614639848573, guid: a0bcf9a0af067554c807b07d066cd4fb, type: 3}
+      propertyPath: m_Name
+      value: Vanne 07 - Bassin de la Couronne Ouest
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: a0bcf9a0af067554c807b07d066cd4fb, type: 3}
+--- !u!4 &162190369 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 1348624571610605643, guid: a0bcf9a0af067554c807b07d066cd4fb, type: 3}
+  m_PrefabInstance: {fileID: 162190368}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1001 &169653094
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 1003227446163108997, guid: 28b518f6eabbd410bb4b112f6f60a451, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1003227446163108997, guid: 28b518f6eabbd410bb4b112f6f60a451, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0.1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1003227446163108997, guid: 28b518f6eabbd410bb4b112f6f60a451, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 4
+      objectReference: {fileID: 0}
+    - target: {fileID: 1003227446163108997, guid: 28b518f6eabbd410bb4b112f6f60a451, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1003227446163108997, guid: 28b518f6eabbd410bb4b112f6f60a451, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1003227446163108997, guid: 28b518f6eabbd410bb4b112f6f60a451, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1003227446163108997, guid: 28b518f6eabbd410bb4b112f6f60a451, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1003227446163108997, guid: 28b518f6eabbd410bb4b112f6f60a451, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1003227446163108997, guid: 28b518f6eabbd410bb4b112f6f60a451, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1003227446163108997, guid: 28b518f6eabbd410bb4b112f6f60a451, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5812345524208895511, guid: 28b518f6eabbd410bb4b112f6f60a451, type: 3}
+      propertyPath: m_Name
+      value: Player
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 28b518f6eabbd410bb4b112f6f60a451, type: 3}
+--- !u!1001 &179947036
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 1881750291455359485, guid: ef8652c990e274201a16e600411970e9, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1881750291455359485, guid: ef8652c990e274201a16e600411970e9, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1881750291455359485, guid: ef8652c990e274201a16e600411970e9, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1881750291455359485, guid: ef8652c990e274201a16e600411970e9, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1881750291455359485, guid: ef8652c990e274201a16e600411970e9, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1881750291455359485, guid: ef8652c990e274201a16e600411970e9, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1881750291455359485, guid: ef8652c990e274201a16e600411970e9, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1881750291455359485, guid: ef8652c990e274201a16e600411970e9, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1881750291455359485, guid: ef8652c990e274201a16e600411970e9, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1881750291455359485, guid: ef8652c990e274201a16e600411970e9, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5602614007875523378, guid: ef8652c990e274201a16e600411970e9, type: 3}
+      propertyPath: m_Name
+      value: Chateau_Interieur
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: ef8652c990e274201a16e600411970e9, type: 3}
+--- !u!1001 &251436054
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 4204328407286593854, guid: 93e472fbf1d12474382d31d0ac58bd64, type: 3}
+      propertyPath: m_Name
+      value: Nord_Midi_Orangerie
+      objectReference: {fileID: 0}
+    - target: {fileID: 4291308425109737127, guid: 93e472fbf1d12474382d31d0ac58bd64, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4291308425109737127, guid: 93e472fbf1d12474382d31d0ac58bd64, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4291308425109737127, guid: 93e472fbf1d12474382d31d0ac58bd64, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4291308425109737127, guid: 93e472fbf1d12474382d31d0ac58bd64, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4291308425109737127, guid: 93e472fbf1d12474382d31d0ac58bd64, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4291308425109737127, guid: 93e472fbf1d12474382d31d0ac58bd64, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4291308425109737127, guid: 93e472fbf1d12474382d31d0ac58bd64, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4291308425109737127, guid: 93e472fbf1d12474382d31d0ac58bd64, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4291308425109737127, guid: 93e472fbf1d12474382d31d0ac58bd64, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4291308425109737127, guid: 93e472fbf1d12474382d31d0ac58bd64, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 93e472fbf1d12474382d31d0ac58bd64, type: 3}
+--- !u!114 &251436055 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 1483495287260096571, guid: 93e472fbf1d12474382d31d0ac58bd64, type: 3}
+  m_PrefabInstance: {fileID: 251436054}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cb5573d71b439b84a80b6bf93226b393, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::VersaillesUXUM.FountainSlot
+--- !u!114 &251436056 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 8232745162133165863, guid: 93e472fbf1d12474382d31d0ac58bd64, type: 3}
+  m_PrefabInstance: {fileID: 251436054}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cb5573d71b439b84a80b6bf93226b393, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::VersaillesUXUM.FountainSlot
+--- !u!114 &251436057 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 4336276463046138922, guid: 93e472fbf1d12474382d31d0ac58bd64, type: 3}
+  m_PrefabInstance: {fileID: 251436054}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cb5573d71b439b84a80b6bf93226b393, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::VersaillesUXUM.FountainSlot
+--- !u!114 &251436058 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 6899194173525386843, guid: 93e472fbf1d12474382d31d0ac58bd64, type: 3}
+  m_PrefabInstance: {fileID: 251436054}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cb5573d71b439b84a80b6bf93226b393, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::VersaillesUXUM.FountainSlot
+--- !u!114 &251436059 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 8261354778692954014, guid: 93e472fbf1d12474382d31d0ac58bd64, type: 3}
+  m_PrefabInstance: {fileID: 251436054}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cb5573d71b439b84a80b6bf93226b393, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::VersaillesUXUM.FountainSlot
+--- !u!114 &251436060 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 1672685868350104430, guid: 93e472fbf1d12474382d31d0ac58bd64, type: 3}
+  m_PrefabInstance: {fileID: 251436054}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cb5573d71b439b84a80b6bf93226b393, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::VersaillesUXUM.FountainSlot
+--- !u!1001 &325537328
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 509840245}
+    m_Modifications:
+    - target: {fileID: 117337700053240459, guid: a0bcf9a0af067554c807b07d066cd4fb, type: 3}
+      propertyPath: fountain
+      value: 
+      objectReference: {fileID: 1687189975}
+    - target: {fileID: 117337700053240459, guid: a0bcf9a0af067554c807b07d066cd4fb, type: 3}
+      propertyPath: displayName
+      value: "Vanne \u2014 Bassin d'Apollon"
+      objectReference: {fileID: 0}
+    - target: {fileID: 1348624571610605643, guid: a0bcf9a0af067554c807b07d066cd4fb, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1348624571610605643, guid: a0bcf9a0af067554c807b07d066cd4fb, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: -10
+      objectReference: {fileID: 0}
+    - target: {fileID: 1348624571610605643, guid: a0bcf9a0af067554c807b07d066cd4fb, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 431.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 1348624571610605643, guid: a0bcf9a0af067554c807b07d066cd4fb, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1348624571610605643, guid: a0bcf9a0af067554c807b07d066cd4fb, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1348624571610605643, guid: a0bcf9a0af067554c807b07d066cd4fb, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1348624571610605643, guid: a0bcf9a0af067554c807b07d066cd4fb, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1348624571610605643, guid: a0bcf9a0af067554c807b07d066cd4fb, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1348624571610605643, guid: a0bcf9a0af067554c807b07d066cd4fb, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1348624571610605643, guid: a0bcf9a0af067554c807b07d066cd4fb, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6391365614639848573, guid: a0bcf9a0af067554c807b07d066cd4fb, type: 3}
+      propertyPath: m_Name
+      value: Vanne 12 - Bassin d'Apollon
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: a0bcf9a0af067554c807b07d066cd4fb, type: 3}
+--- !u!4 &325537329 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 1348624571610605643, guid: a0bcf9a0af067554c807b07d066cd4fb, type: 3}
+  m_PrefabInstance: {fileID: 325537328}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &509840244
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 509840245}
+  m_Layer: 0
+  m_Name: Vannes des fontainiers
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &509840245
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 509840244}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 582331347}
+  - {fileID: 1566684291}
+  - {fileID: 162190369}
+  - {fileID: 2074764672}
+  - {fileID: 1385543636}
+  - {fileID: 900474490}
+  - {fileID: 2031189095}
+  - {fileID: 325537329}
+  - {fileID: 1737845914}
+  - {fileID: 563794784}
+  - {fileID: 1610325939}
+  - {fileID: 1574847225}
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1001 &563794783
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 509840245}
+    m_Modifications:
+    - target: {fileID: 117337700053240459, guid: a0bcf9a0af067554c807b07d066cd4fb, type: 3}
+      propertyPath: fountain
+      value: 
+      objectReference: {fileID: 911808732}
+    - target: {fileID: 117337700053240459, guid: a0bcf9a0af067554c807b07d066cd4fb, type: 3}
+      propertyPath: displayName
+      value: "Vanne \u2014 Bassin des L\xE9zards Sud"
+      objectReference: {fileID: 0}
+    - target: {fileID: 1348624571610605643, guid: a0bcf9a0af067554c807b07d066cd4fb, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -30
+      objectReference: {fileID: 0}
+    - target: {fileID: 1348624571610605643, guid: a0bcf9a0af067554c807b07d066cd4fb, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: -6
+      objectReference: {fileID: 0}
+    - target: {fileID: 1348624571610605643, guid: a0bcf9a0af067554c807b07d066cd4fb, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 188.4
+      objectReference: {fileID: 0}
+    - target: {fileID: 1348624571610605643, guid: a0bcf9a0af067554c807b07d066cd4fb, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1348624571610605643, guid: a0bcf9a0af067554c807b07d066cd4fb, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1348624571610605643, guid: a0bcf9a0af067554c807b07d066cd4fb, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1348624571610605643, guid: a0bcf9a0af067554c807b07d066cd4fb, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1348624571610605643, guid: a0bcf9a0af067554c807b07d066cd4fb, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1348624571610605643, guid: a0bcf9a0af067554c807b07d066cd4fb, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1348624571610605643, guid: a0bcf9a0af067554c807b07d066cd4fb, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6391365614639848573, guid: a0bcf9a0af067554c807b07d066cd4fb, type: 3}
+      propertyPath: m_Name
+      value: "Vanne 05 - Bassin des L\xE9zards Sud"
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: a0bcf9a0af067554c807b07d066cd4fb, type: 3}
+--- !u!4 &563794784 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 1348624571610605643, guid: a0bcf9a0af067554c807b07d066cd4fb, type: 3}
+  m_PrefabInstance: {fileID: 563794783}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1001 &582331346
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 509840245}
+    m_Modifications:
+    - target: {fileID: 117337700053240459, guid: a0bcf9a0af067554c807b07d066cd4fb, type: 3}
+      propertyPath: fountain
+      value: 
+      objectReference: {fileID: 911808733}
+    - target: {fileID: 117337700053240459, guid: a0bcf9a0af067554c807b07d066cd4fb, type: 3}
+      propertyPath: displayName
+      value: "Vanne \u2014 Bassin de Latone"
+      objectReference: {fileID: 0}
+    - target: {fileID: 1348624571610605643, guid: a0bcf9a0af067554c807b07d066cd4fb, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1348624571610605643, guid: a0bcf9a0af067554c807b07d066cd4fb, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: -6
+      objectReference: {fileID: 0}
+    - target: {fileID: 1348624571610605643, guid: a0bcf9a0af067554c807b07d066cd4fb, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 123.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 1348624571610605643, guid: a0bcf9a0af067554c807b07d066cd4fb, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1348624571610605643, guid: a0bcf9a0af067554c807b07d066cd4fb, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1348624571610605643, guid: a0bcf9a0af067554c807b07d066cd4fb, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1348624571610605643, guid: a0bcf9a0af067554c807b07d066cd4fb, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1348624571610605643, guid: a0bcf9a0af067554c807b07d066cd4fb, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1348624571610605643, guid: a0bcf9a0af067554c807b07d066cd4fb, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1348624571610605643, guid: a0bcf9a0af067554c807b07d066cd4fb, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6391365614639848573, guid: a0bcf9a0af067554c807b07d066cd4fb, type: 3}
+      propertyPath: m_Name
+      value: Vanne 03 - Bassin de Latone
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: a0bcf9a0af067554c807b07d066cd4fb, type: 3}
+--- !u!4 &582331347 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 1348624571610605643, guid: a0bcf9a0af067554c807b07d066cd4fb, type: 3}
+  m_PrefabInstance: {fileID: 582331346}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1001 &900474489
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 509840245}
+    m_Modifications:
+    - target: {fileID: 117337700053240459, guid: a0bcf9a0af067554c807b07d066cd4fb, type: 3}
+      propertyPath: fountain
+      value: 
+      objectReference: {fileID: 251436058}
+    - target: {fileID: 117337700053240459, guid: a0bcf9a0af067554c807b07d066cd4fb, type: 3}
+      propertyPath: displayName
+      value: "Vanne \u2014 Bassin du Midi Est"
+      objectReference: {fileID: 0}
+    - target: {fileID: 1348624571610605643, guid: a0bcf9a0af067554c807b07d066cd4fb, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -84
+      objectReference: {fileID: 0}
+    - target: {fileID: 1348624571610605643, guid: a0bcf9a0af067554c807b07d066cd4fb, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1348624571610605643, guid: a0bcf9a0af067554c807b07d066cd4fb, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 20
+      objectReference: {fileID: 0}
+    - target: {fileID: 1348624571610605643, guid: a0bcf9a0af067554c807b07d066cd4fb, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.7071068
+      objectReference: {fileID: 0}
+    - target: {fileID: 1348624571610605643, guid: a0bcf9a0af067554c807b07d066cd4fb, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1348624571610605643, guid: a0bcf9a0af067554c807b07d066cd4fb, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: -0.7071068
+      objectReference: {fileID: 0}
+    - target: {fileID: 1348624571610605643, guid: a0bcf9a0af067554c807b07d066cd4fb, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1348624571610605643, guid: a0bcf9a0af067554c807b07d066cd4fb, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1348624571610605643, guid: a0bcf9a0af067554c807b07d066cd4fb, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1348624571610605643, guid: a0bcf9a0af067554c807b07d066cd4fb, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6391365614639848573, guid: a0bcf9a0af067554c807b07d066cd4fb, type: 3}
+      propertyPath: m_Name
+      value: Vanne 09 - Bassin du Midi Est
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: a0bcf9a0af067554c807b07d066cd4fb, type: 3}
+--- !u!4 &900474490 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 1348624571610605643, guid: a0bcf9a0af067554c807b07d066cd4fb, type: 3}
+  m_PrefabInstance: {fileID: 900474489}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1001 &911808730
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 2234156433766570515, guid: ad1455f07066c2541b05feb6e5ae7290, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2234156433766570515, guid: ad1455f07066c2541b05feb6e5ae7290, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2234156433766570515, guid: ad1455f07066c2541b05feb6e5ae7290, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2234156433766570515, guid: ad1455f07066c2541b05feb6e5ae7290, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2234156433766570515, guid: ad1455f07066c2541b05feb6e5ae7290, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2234156433766570515, guid: ad1455f07066c2541b05feb6e5ae7290, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2234156433766570515, guid: ad1455f07066c2541b05feb6e5ae7290, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2234156433766570515, guid: ad1455f07066c2541b05feb6e5ae7290, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2234156433766570515, guid: ad1455f07066c2541b05feb6e5ae7290, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2234156433766570515, guid: ad1455f07066c2541b05feb6e5ae7290, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6589385892581937068, guid: ad1455f07066c2541b05feb6e5ae7290, type: 3}
+      propertyPath: m_Name
+      value: Latone_Lezards
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: ad1455f07066c2541b05feb6e5ae7290, type: 3}
+--- !u!114 &911808731 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 8545550495235267751, guid: ad1455f07066c2541b05feb6e5ae7290, type: 3}
+  m_PrefabInstance: {fileID: 911808730}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cb5573d71b439b84a80b6bf93226b393, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::VersaillesUXUM.FountainSlot
+--- !u!114 &911808732 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 3634138454285820774, guid: ad1455f07066c2541b05feb6e5ae7290, type: 3}
+  m_PrefabInstance: {fileID: 911808730}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cb5573d71b439b84a80b6bf93226b393, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::VersaillesUXUM.FountainSlot
+--- !u!114 &911808733 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 5107986242565764447, guid: ad1455f07066c2541b05feb6e5ae7290, type: 3}
+  m_PrefabInstance: {fileID: 911808730}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cb5573d71b439b84a80b6bf93226b393, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::VersaillesUXUM.FountainSlot
+--- !u!1001 &1385543635
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 509840245}
+    m_Modifications:
+    - target: {fileID: 117337700053240459, guid: a0bcf9a0af067554c807b07d066cd4fb, type: 3}
+      propertyPath: fountain
+      value: 
+      objectReference: {fileID: 251436060}
+    - target: {fileID: 117337700053240459, guid: a0bcf9a0af067554c807b07d066cd4fb, type: 3}
+      propertyPath: displayName
+      value: "Vanne \u2014 Bassin de la Couronne Est"
+      objectReference: {fileID: 0}
+    - target: {fileID: 1348624571610605643, guid: a0bcf9a0af067554c807b07d066cd4fb, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 84.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 1348624571610605643, guid: a0bcf9a0af067554c807b07d066cd4fb, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1348624571610605643, guid: a0bcf9a0af067554c807b07d066cd4fb, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 20
+      objectReference: {fileID: 0}
+    - target: {fileID: 1348624571610605643, guid: a0bcf9a0af067554c807b07d066cd4fb, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.7071068
+      objectReference: {fileID: 0}
+    - target: {fileID: 1348624571610605643, guid: a0bcf9a0af067554c807b07d066cd4fb, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1348624571610605643, guid: a0bcf9a0af067554c807b07d066cd4fb, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0.7071068
+      objectReference: {fileID: 0}
+    - target: {fileID: 1348624571610605643, guid: a0bcf9a0af067554c807b07d066cd4fb, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1348624571610605643, guid: a0bcf9a0af067554c807b07d066cd4fb, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1348624571610605643, guid: a0bcf9a0af067554c807b07d066cd4fb, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1348624571610605643, guid: a0bcf9a0af067554c807b07d066cd4fb, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6391365614639848573, guid: a0bcf9a0af067554c807b07d066cd4fb, type: 3}
+      propertyPath: m_Name
+      value: Vanne 06 - Bassin de la Couronne Est
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: a0bcf9a0af067554c807b07d066cd4fb, type: 3}
+--- !u!4 &1385543636 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 1348624571610605643, guid: a0bcf9a0af067554c807b07d066cd4fb, type: 3}
+  m_PrefabInstance: {fileID: 1385543635}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1001 &1439198673
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 1306557965805273607, guid: 647bf55f506fc7448ad88b8b1110e260, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1306557965805273607, guid: 647bf55f506fc7448ad88b8b1110e260, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1306557965805273607, guid: 647bf55f506fc7448ad88b8b1110e260, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1306557965805273607, guid: 647bf55f506fc7448ad88b8b1110e260, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1306557965805273607, guid: 647bf55f506fc7448ad88b8b1110e260, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1306557965805273607, guid: 647bf55f506fc7448ad88b8b1110e260, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1306557965805273607, guid: 647bf55f506fc7448ad88b8b1110e260, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1306557965805273607, guid: 647bf55f506fc7448ad88b8b1110e260, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1306557965805273607, guid: 647bf55f506fc7448ad88b8b1110e260, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1306557965805273607, guid: 647bf55f506fc7448ad88b8b1110e260, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1539688485379764526, guid: 647bf55f506fc7448ad88b8b1110e260, type: 3}
+      propertyPath: m_Name
+      value: HUD
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 647bf55f506fc7448ad88b8b1110e260, type: 3}
+--- !u!1001 &1566684290
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 509840245}
+    m_Modifications:
+    - target: {fileID: 117337700053240459, guid: a0bcf9a0af067554c807b07d066cd4fb, type: 3}
+      propertyPath: fountain
+      value: 
+      objectReference: {fileID: 251436056}
+    - target: {fileID: 117337700053240459, guid: a0bcf9a0af067554c807b07d066cd4fb, type: 3}
+      propertyPath: displayName
+      value: "Vanne \u2014 Bassin de l'Orangerie"
+      objectReference: {fileID: 0}
+    - target: {fileID: 1348624571610605643, guid: a0bcf9a0af067554c807b07d066cd4fb, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -173.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 1348624571610605643, guid: a0bcf9a0af067554c807b07d066cd4fb, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: -10
+      objectReference: {fileID: 0}
+    - target: {fileID: 1348624571610605643, guid: a0bcf9a0af067554c807b07d066cd4fb, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 45
+      objectReference: {fileID: 0}
+    - target: {fileID: 1348624571610605643, guid: a0bcf9a0af067554c807b07d066cd4fb, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.7071068
+      objectReference: {fileID: 0}
+    - target: {fileID: 1348624571610605643, guid: a0bcf9a0af067554c807b07d066cd4fb, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1348624571610605643, guid: a0bcf9a0af067554c807b07d066cd4fb, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: -0.7071068
+      objectReference: {fileID: 0}
+    - target: {fileID: 1348624571610605643, guid: a0bcf9a0af067554c807b07d066cd4fb, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1348624571610605643, guid: a0bcf9a0af067554c807b07d066cd4fb, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1348624571610605643, guid: a0bcf9a0af067554c807b07d066cd4fb, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1348624571610605643, guid: a0bcf9a0af067554c807b07d066cd4fb, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6391365614639848573, guid: a0bcf9a0af067554c807b07d066cd4fb, type: 3}
+      propertyPath: m_Name
+      value: Vanne 11 - Bassin de l'Orangerie
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: a0bcf9a0af067554c807b07d066cd4fb, type: 3}
+--- !u!4 &1566684291 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 1348624571610605643, guid: a0bcf9a0af067554c807b07d066cd4fb, type: 3}
+  m_PrefabInstance: {fileID: 1566684290}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1001 &1574847224
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 509840245}
+    m_Modifications:
+    - target: {fileID: 117337700053240459, guid: a0bcf9a0af067554c807b07d066cd4fb, type: 3}
+      propertyPath: fountain
+      value: 
+      objectReference: {fileID: 911808731}
+    - target: {fileID: 117337700053240459, guid: a0bcf9a0af067554c807b07d066cd4fb, type: 3}
+      propertyPath: displayName
+      value: "Vanne \u2014 Bassin des L\xE9zards Nord"
+      objectReference: {fileID: 0}
+    - target: {fileID: 1348624571610605643, guid: a0bcf9a0af067554c807b07d066cd4fb, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 30
+      objectReference: {fileID: 0}
+    - target: {fileID: 1348624571610605643, guid: a0bcf9a0af067554c807b07d066cd4fb, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: -6
+      objectReference: {fileID: 0}
+    - target: {fileID: 1348624571610605643, guid: a0bcf9a0af067554c807b07d066cd4fb, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 188.4
+      objectReference: {fileID: 0}
+    - target: {fileID: 1348624571610605643, guid: a0bcf9a0af067554c807b07d066cd4fb, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1348624571610605643, guid: a0bcf9a0af067554c807b07d066cd4fb, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1348624571610605643, guid: a0bcf9a0af067554c807b07d066cd4fb, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1348624571610605643, guid: a0bcf9a0af067554c807b07d066cd4fb, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1348624571610605643, guid: a0bcf9a0af067554c807b07d066cd4fb, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1348624571610605643, guid: a0bcf9a0af067554c807b07d066cd4fb, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1348624571610605643, guid: a0bcf9a0af067554c807b07d066cd4fb, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6391365614639848573, guid: a0bcf9a0af067554c807b07d066cd4fb, type: 3}
+      propertyPath: m_Name
+      value: "Vanne 04 - Bassin des L\xE9zards Nord"
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: a0bcf9a0af067554c807b07d066cd4fb, type: 3}
+--- !u!4 &1574847225 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 1348624571610605643, guid: a0bcf9a0af067554c807b07d066cd4fb, type: 3}
+  m_PrefabInstance: {fileID: 1574847224}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1001 &1610325938
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 509840245}
+    m_Modifications:
+    - target: {fileID: 117337700053240459, guid: a0bcf9a0af067554c807b07d066cd4fb, type: 3}
+      propertyPath: fountain
+      value: 
+      objectReference: {fileID: 38627762}
+    - target: {fileID: 117337700053240459, guid: a0bcf9a0af067554c807b07d066cd4fb, type: 3}
+      propertyPath: displayName
+      value: "Vanne \u2014 Bassin Sud du Parterre d'Eau"
+      objectReference: {fileID: 0}
+    - target: {fileID: 1348624571610605643, guid: a0bcf9a0af067554c807b07d066cd4fb, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -6.6000004
+      objectReference: {fileID: 0}
+    - target: {fileID: 1348624571610605643, guid: a0bcf9a0af067554c807b07d066cd4fb, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1348624571610605643, guid: a0bcf9a0af067554c807b07d066cd4fb, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 42
+      objectReference: {fileID: 0}
+    - target: {fileID: 1348624571610605643, guid: a0bcf9a0af067554c807b07d066cd4fb, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.7071068
+      objectReference: {fileID: 0}
+    - target: {fileID: 1348624571610605643, guid: a0bcf9a0af067554c807b07d066cd4fb, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1348624571610605643, guid: a0bcf9a0af067554c807b07d066cd4fb, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: -0.7071068
+      objectReference: {fileID: 0}
+    - target: {fileID: 1348624571610605643, guid: a0bcf9a0af067554c807b07d066cd4fb, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1348624571610605643, guid: a0bcf9a0af067554c807b07d066cd4fb, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1348624571610605643, guid: a0bcf9a0af067554c807b07d066cd4fb, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1348624571610605643, guid: a0bcf9a0af067554c807b07d066cd4fb, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6391365614639848573, guid: a0bcf9a0af067554c807b07d066cd4fb, type: 3}
+      propertyPath: m_Name
+      value: Vanne 02 - Bassin Sud du Parterre d'Eau
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: a0bcf9a0af067554c807b07d066cd4fb, type: 3}
+--- !u!4 &1610325939 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 1348624571610605643, guid: a0bcf9a0af067554c807b07d066cd4fb, type: 3}
+  m_PrefabInstance: {fileID: 1610325938}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1001 &1687189974
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 1741260335203990433, guid: cfcc815ee4a99e34085009c45b3dd097, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1741260335203990433, guid: cfcc815ee4a99e34085009c45b3dd097, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1741260335203990433, guid: cfcc815ee4a99e34085009c45b3dd097, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1741260335203990433, guid: cfcc815ee4a99e34085009c45b3dd097, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1741260335203990433, guid: cfcc815ee4a99e34085009c45b3dd097, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1741260335203990433, guid: cfcc815ee4a99e34085009c45b3dd097, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1741260335203990433, guid: cfcc815ee4a99e34085009c45b3dd097, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1741260335203990433, guid: cfcc815ee4a99e34085009c45b3dd097, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1741260335203990433, guid: cfcc815ee4a99e34085009c45b3dd097, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1741260335203990433, guid: cfcc815ee4a99e34085009c45b3dd097, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3024177802624169852, guid: cfcc815ee4a99e34085009c45b3dd097, type: 3}
+      propertyPath: m_Name
+      value: TapisVert_Apollon
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: cfcc815ee4a99e34085009c45b3dd097, type: 3}
+--- !u!114 &1687189975 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 5085339217654403594, guid: cfcc815ee4a99e34085009c45b3dd097, type: 3}
+  m_PrefabInstance: {fileID: 1687189974}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cb5573d71b439b84a80b6bf93226b393, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::VersaillesUXUM.FountainSlot
+--- !u!1001 &1708250030
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 4177220167540401219, guid: 6c6a31a5fb88909419f1aba8b981fd85, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4177220167540401219, guid: 6c6a31a5fb88909419f1aba8b981fd85, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4177220167540401219, guid: 6c6a31a5fb88909419f1aba8b981fd85, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4177220167540401219, guid: 6c6a31a5fb88909419f1aba8b981fd85, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4177220167540401219, guid: 6c6a31a5fb88909419f1aba8b981fd85, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4177220167540401219, guid: 6c6a31a5fb88909419f1aba8b981fd85, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4177220167540401219, guid: 6c6a31a5fb88909419f1aba8b981fd85, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4177220167540401219, guid: 6c6a31a5fb88909419f1aba8b981fd85, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4177220167540401219, guid: 6c6a31a5fb88909419f1aba8b981fd85, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4177220167540401219, guid: 6c6a31a5fb88909419f1aba8b981fd85, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6326042420242994857, guid: 6c6a31a5fb88909419f1aba8b981fd85, type: 3}
+      propertyPath: m_Name
+      value: Facade_Ouest
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 6c6a31a5fb88909419f1aba8b981fd85, type: 3}
+--- !u!1001 &1737845913
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 509840245}
+    m_Modifications:
+    - target: {fileID: 117337700053240459, guid: a0bcf9a0af067554c807b07d066cd4fb, type: 3}
+      propertyPath: fountain
+      value: 
+      objectReference: {fileID: 251436055}
+    - target: {fileID: 117337700053240459, guid: a0bcf9a0af067554c807b07d066cd4fb, type: 3}
+      propertyPath: displayName
+      value: "Vanne \u2014 Fontaine de la Pyramide"
+      objectReference: {fileID: 0}
+    - target: {fileID: 1348624571610605643, guid: a0bcf9a0af067554c807b07d066cd4fb, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 118.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 1348624571610605643, guid: a0bcf9a0af067554c807b07d066cd4fb, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1348624571610605643, guid: a0bcf9a0af067554c807b07d066cd4fb, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 45
+      objectReference: {fileID: 0}
+    - target: {fileID: 1348624571610605643, guid: a0bcf9a0af067554c807b07d066cd4fb, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.7071068
+      objectReference: {fileID: 0}
+    - target: {fileID: 1348624571610605643, guid: a0bcf9a0af067554c807b07d066cd4fb, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1348624571610605643, guid: a0bcf9a0af067554c807b07d066cd4fb, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0.7071068
+      objectReference: {fileID: 0}
+    - target: {fileID: 1348624571610605643, guid: a0bcf9a0af067554c807b07d066cd4fb, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1348624571610605643, guid: a0bcf9a0af067554c807b07d066cd4fb, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1348624571610605643, guid: a0bcf9a0af067554c807b07d066cd4fb, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1348624571610605643, guid: a0bcf9a0af067554c807b07d066cd4fb, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6391365614639848573, guid: a0bcf9a0af067554c807b07d066cd4fb, type: 3}
+      propertyPath: m_Name
+      value: Vanne 08 - Fontaine de la Pyramide
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: a0bcf9a0af067554c807b07d066cd4fb, type: 3}
+--- !u!4 &1737845914 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 1348624571610605643, guid: a0bcf9a0af067554c807b07d066cd4fb, type: 3}
+  m_PrefabInstance: {fileID: 1737845913}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1001 &1944165408
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 1825459465255578727, guid: 74035592353e64ce9a08e20496c62196, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1825459465255578727, guid: 74035592353e64ce9a08e20496c62196, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1825459465255578727, guid: 74035592353e64ce9a08e20496c62196, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1825459465255578727, guid: 74035592353e64ce9a08e20496c62196, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1825459465255578727, guid: 74035592353e64ce9a08e20496c62196, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1825459465255578727, guid: 74035592353e64ce9a08e20496c62196, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1825459465255578727, guid: 74035592353e64ce9a08e20496c62196, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1825459465255578727, guid: 74035592353e64ce9a08e20496c62196, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1825459465255578727, guid: 74035592353e64ce9a08e20496c62196, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1825459465255578727, guid: 74035592353e64ce9a08e20496c62196, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4206440274364566317, guid: 74035592353e64ce9a08e20496c62196, type: 3}
+      propertyPath: m_Name
+      value: Ambiance_Versailles
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 74035592353e64ce9a08e20496c62196, type: 3}
+--- !u!1001 &2031189094
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 509840245}
+    m_Modifications:
+    - target: {fileID: 117337700053240459, guid: a0bcf9a0af067554c807b07d066cd4fb, type: 3}
+      propertyPath: fountain
+      value: 
+      objectReference: {fileID: 38627763}
+    - target: {fileID: 117337700053240459, guid: a0bcf9a0af067554c807b07d066cd4fb, type: 3}
+      propertyPath: displayName
+      value: "Vanne \u2014 Bassin Nord du Parterre d'Eau"
+      objectReference: {fileID: 0}
+    - target: {fileID: 1348624571610605643, guid: a0bcf9a0af067554c807b07d066cd4fb, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 6.6000004
+      objectReference: {fileID: 0}
+    - target: {fileID: 1348624571610605643, guid: a0bcf9a0af067554c807b07d066cd4fb, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1348624571610605643, guid: a0bcf9a0af067554c807b07d066cd4fb, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 42
+      objectReference: {fileID: 0}
+    - target: {fileID: 1348624571610605643, guid: a0bcf9a0af067554c807b07d066cd4fb, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.7071068
+      objectReference: {fileID: 0}
+    - target: {fileID: 1348624571610605643, guid: a0bcf9a0af067554c807b07d066cd4fb, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1348624571610605643, guid: a0bcf9a0af067554c807b07d066cd4fb, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0.7071068
+      objectReference: {fileID: 0}
+    - target: {fileID: 1348624571610605643, guid: a0bcf9a0af067554c807b07d066cd4fb, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1348624571610605643, guid: a0bcf9a0af067554c807b07d066cd4fb, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1348624571610605643, guid: a0bcf9a0af067554c807b07d066cd4fb, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1348624571610605643, guid: a0bcf9a0af067554c807b07d066cd4fb, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6391365614639848573, guid: a0bcf9a0af067554c807b07d066cd4fb, type: 3}
+      propertyPath: m_Name
+      value: Vanne 01 - Bassin Nord du Parterre d'Eau
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: a0bcf9a0af067554c807b07d066cd4fb, type: 3}
+--- !u!4 &2031189095 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 1348624571610605643, guid: a0bcf9a0af067554c807b07d066cd4fb, type: 3}
+  m_PrefabInstance: {fileID: 2031189094}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1001 &2074764671
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 509840245}
+    m_Modifications:
+    - target: {fileID: 117337700053240459, guid: a0bcf9a0af067554c807b07d066cd4fb, type: 3}
+      propertyPath: fountain
+      value: 
+      objectReference: {fileID: 251436057}
+    - target: {fileID: 117337700053240459, guid: a0bcf9a0af067554c807b07d066cd4fb, type: 3}
+      propertyPath: displayName
+      value: "Vanne \u2014 Bassin du Midi Ouest"
+      objectReference: {fileID: 0}
+    - target: {fileID: 1348624571610605643, guid: a0bcf9a0af067554c807b07d066cd4fb, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -84
+      objectReference: {fileID: 0}
+    - target: {fileID: 1348624571610605643, guid: a0bcf9a0af067554c807b07d066cd4fb, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1348624571610605643, guid: a0bcf9a0af067554c807b07d066cd4fb, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 70
+      objectReference: {fileID: 0}
+    - target: {fileID: 1348624571610605643, guid: a0bcf9a0af067554c807b07d066cd4fb, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.7071068
+      objectReference: {fileID: 0}
+    - target: {fileID: 1348624571610605643, guid: a0bcf9a0af067554c807b07d066cd4fb, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1348624571610605643, guid: a0bcf9a0af067554c807b07d066cd4fb, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: -0.7071068
+      objectReference: {fileID: 0}
+    - target: {fileID: 1348624571610605643, guid: a0bcf9a0af067554c807b07d066cd4fb, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1348624571610605643, guid: a0bcf9a0af067554c807b07d066cd4fb, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1348624571610605643, guid: a0bcf9a0af067554c807b07d066cd4fb, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1348624571610605643, guid: a0bcf9a0af067554c807b07d066cd4fb, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6391365614639848573, guid: a0bcf9a0af067554c807b07d066cd4fb, type: 3}
+      propertyPath: m_Name
+      value: Vanne 10 - Bassin du Midi Ouest
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: a0bcf9a0af067554c807b07d066cd4fb, type: 3}
+--- !u!4 &2074764672 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 1348624571610605643, guid: a0bcf9a0af067554c807b07d066cd4fb, type: 3}
+  m_PrefabInstance: {fileID: 2074764671}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1660057539 &9223372036854775807
+SceneRoots:
+  m_ObjectHideFlags: 0
+  m_Roots:
+  - {fileID: 1944165408}
+  - {fileID: 1708250030}
+  - {fileID: 179947036}
+  - {fileID: 38627761}
+  - {fileID: 911808730}
+  - {fileID: 251436054}
+  - {fileID: 1687189974}
+  - {fileID: 98375246}
+  - {fileID: 1439198673}
+  - {fileID: 169653094}
+  - {fileID: 509840245}
