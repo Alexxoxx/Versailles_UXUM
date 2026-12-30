@@ -1,5 +1,6 @@
 using UnityEditor;
 using UnityEngine;
+using UnityEngine.Rendering;
 
 namespace VersaillesUXUM.EditorTools
 {
@@ -15,8 +16,9 @@ namespace VersaillesUXUM.EditorTools
     ///   y 13.8 .. 17.0  attique, petite fenêtre
     ///   y 17.0 .. 18.3  corniche + balustrade de toit avec pots-à-feu dorés
     ///
-    /// Façade assemblée (prefab de zone) : corps central x -38 .. 38 (19 travées), 3 portes au centre
-    /// (fermées en S1 ; ouvertes vers la Galerie Basse en S3 par Alex), corps de bâtiment plein derrière.
+    /// Façade assemblée (prefab de zone) : corps central x -38 .. 38 (19 travées), 3 portes au centre.
+    /// S3 (Alex) : portes ouvertes vers la Galerie Basse, vitrages transparents (avec collider), volume plein et toit
+    /// retirés : l'intérieur est fourni par Assets/Prefabs/Interieur/Chateau_Interieur.prefab (InterieurChateauBuilder).
     /// </summary>
     public static class FacadeOuestBuilder
     {
@@ -27,7 +29,7 @@ namespace VersaillesUXUM.EditorTools
         public const float BayWidth = 4f;
         public const int Bays = 19;
 
-        static Material matFacade, matFacadeDark, matGlass, matGold, matRoof;
+        static Material matFacade, matFacadeDark, matGlass, matGold;
 
         [MenuItem("Versailles UXUM/S1 HUD & Façade/3. Construire les travées + la façade Ouest")]
         public static void BuildAll()
@@ -52,10 +54,7 @@ namespace VersaillesUXUM.EditorTools
             Place(corner, new Vector3(-half, 0, 0), root.transform);
             Place(corner, new Vector3(half, 0, 0), root.transform);
 
-            // Corps de logis derrière la façade (volume plein, remplacé par l'intérieur en S3)
-            var body = Prim(PrimitiveType.Cube, "Corps_de_logis", root.transform, new Vector3(0, 8.5f, -10.5f), new Vector3(half * 2f, 17f, 19f), matFacadeDark);
-            GameObjectUtility.SetStaticEditorFlags(body, StaticEditorFlags.BatchingStatic);
-            Prim(PrimitiveType.Cube, "Toit_terrasse", root.transform, new Vector3(0, 17.05f, -10.5f), new Vector3(half * 2f, 0.1f, 19f), matRoof, false);
+            // S3 : plus de volume plein derrière la façade — l'intérieur visitable (Chateau_Interieur) prend le relais.
 
             PrefabUtility.SaveAsPrefabAsset(root, FacadePath);
             Object.DestroyImmediate(root);
@@ -88,10 +87,13 @@ namespace VersaillesUXUM.EditorTools
             Arch(t, ox, lintel, 0.04f);
             Box(t, "Agrafe_RdC", new Vector3(0, lintel + 0.35f, 0.08f), new Vector3(0.3f, 0.5f, 0.16f), matGold, false);
             if (door)
-                // Porte fermée en S1 (collider) : la Galerie Basse sera ouverte en S3.
-                Box(t, "Porte", new Vector3(0, lintel * 0.5f, -0.35f), new Vector3(ox * 2f, lintel, 0.12f), matGlass, true);
+            {
+                // S3 : portes ouvertes — deux vantaux vitrés rabattus contre l'embrasure, passage libre de 2,6 m.
+                foreach (float s in new[] { -1f, 1f })
+                    Glass(Box(t, "Vantail_ouvert", new Vector3(s * (ox - 0.06f), lintel * 0.5f, -0.35f - ox * 0.5f), new Vector3(0.08f, lintel, ox), matGlass, false));
+            }
             else
-                Box(t, "Vitrage_RdC", new Vector3(0, (sill + lintel) * 0.5f, -0.35f), new Vector3(ox * 2f, lintel - sill, 0.06f), matGlass, false);
+                Glass(Box(t, "Vitrage_RdC", new Vector3(0, (sill + lintel) * 0.5f, -0.35f), new Vector3(ox * 2f, lintel - sill, 0.06f), matGlass, true));
 
             // ---- Bandeau (6 .. 6.4)
             Box(t, "Bandeau", new Vector3(0, 6.2f, -T * 0.5f + 0.08f), new Vector3(BayWidth, 0.4f, T + 0.16f), matFacadeDark, false);
@@ -103,7 +105,7 @@ namespace VersaillesUXUM.EditorTools
             Wall(t, -wx, wx, 6.4f, wy0, T);
             Wall(t, -wx, wx, wy1, 13f, T);
             Arch(t, wx, wy1, 0.04f);
-            Box(t, "Vitrage_Etage", new Vector3(0, (wy0 + wy1) * 0.5f, -0.35f), new Vector3(wx * 2f, wy1 - wy0, 0.06f), matGlass, false);
+            Glass(Box(t, "Vitrage_Etage", new Vector3(0, (wy0 + wy1) * 0.5f, -0.35f), new Vector3(wx * 2f, wy1 - wy0, 0.06f), matGlass, true));
             Box(t, "Agrafe_Etage", new Vector3(0, wy1 + 0.35f, 0.08f), new Vector3(0.3f, 0.5f, 0.16f), matGold, false);
             Box(t, "Balconnet", new Vector3(0, wy0 + 0.45f, 0.12f), new Vector3(wx * 2f + 0.2f, 0.9f, 0.08f), matGold, false);
             foreach (float s in new[] { -1f, 1f }) // demi-pilastres (deux travées voisines forment un pilastre complet)
@@ -118,7 +120,7 @@ namespace VersaillesUXUM.EditorTools
             Wall(t, ax, hw, 13.8f, 17f, T);
             Wall(t, -ax, ax, 13.8f, ay0, T);
             Wall(t, -ax, ax, ay1, 17f, T);
-            Box(t, "Vitrage_Attique", new Vector3(0, (ay0 + ay1) * 0.5f, -0.35f), new Vector3(ax * 2f, ay1 - ay0, 0.06f), matGlass, false);
+            Glass(Box(t, "Vitrage_Attique", new Vector3(0, (ay0 + ay1) * 0.5f, -0.35f), new Vector3(ax * 2f, ay1 - ay0, 0.06f), matGlass, true));
 
             // ---- Corniche + balustrade de toit + pot-à-feu
             Box(t, "Corniche", new Vector3(0, 17.15f, -T * 0.5f + 0.15f), new Vector3(BayWidth, 0.3f, T + 0.3f), matFacadeDark, false);
@@ -164,6 +166,9 @@ namespace VersaillesUXUM.EditorTools
             }
         }
 
+        /// <summary>S3 : un vitrage laisse passer la lumière du soleil dans la Galerie des Glaces (pas d'ombre portée).</summary>
+        static void Glass(GameObject go) => go.GetComponent<MeshRenderer>().shadowCastingMode = ShadowCastingMode.Off;
+
         static GameObject Box(Transform parent, string name, Vector3 pos, Vector3 size, Material mat, bool collider)
         {
             return Prim(PrimitiveType.Cube, name, parent, pos, size, mat, collider);
@@ -203,9 +208,28 @@ namespace VersaillesUXUM.EditorTools
             matFacade = MakeMat("M_Facade", lit, new Color(0.89f, 0.81f, 0.66f), 0.12f);
             matFacadeDark = MakeMat("M_FacadeDark", lit, new Color(0.80f, 0.72f, 0.58f), 0.10f);
             matGlass = MakeMat("M_Window", lit, new Color(0.20f, 0.28f, 0.38f), 0.92f, 0.2f);
-            matRoof = MakeMat("M_RoofLead", lit, new Color(0.36f, 0.40f, 0.46f), 0.35f, 0.3f);
+            MakeTransparent(matGlass, 0.28f);
+            MakeMat("M_RoofLead", lit, new Color(0.36f, 0.40f, 0.46f), 0.35f, 0.3f);
             var gold = AssetDatabase.LoadAssetAtPath<Material>("Assets/Materials/M_Gold.mat");
             matGold = gold ? gold : MakeMat("M_Gold_Chateau", lit, new Color(0.90f, 0.74f, 0.28f), 0.78f, 0.72f);
+        }
+
+        /// <summary>S3 : URP Lit en mode Transparent (alpha) pour voir l'intérieur du Château à travers les fenêtres.</summary>
+        static void MakeTransparent(Material mat, float alpha)
+        {
+            var c = mat.GetColor("_BaseColor"); c.a = alpha;
+            mat.SetColor("_BaseColor", c);
+            mat.SetFloat("_Surface", 1f);
+            mat.SetFloat("_Blend", 0f);
+            mat.SetFloat("_SrcBlend", (float)BlendMode.SrcAlpha);
+            mat.SetFloat("_DstBlend", (float)BlendMode.OneMinusSrcAlpha);
+            mat.SetFloat("_SrcBlendAlpha", (float)BlendMode.One);
+            mat.SetFloat("_DstBlendAlpha", (float)BlendMode.OneMinusSrcAlpha);
+            mat.SetFloat("_ZWrite", 0f);
+            mat.EnableKeyword("_SURFACE_TYPE_TRANSPARENT");
+            mat.SetOverrideTag("RenderType", "Transparent");
+            mat.renderQueue = (int)RenderQueue.Transparent;
+            EditorUtility.SetDirty(mat);
         }
 
         static Material MakeMat(string name, Shader shader, Color color, float smoothness, float metallic = 0f)
